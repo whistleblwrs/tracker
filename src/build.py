@@ -5,6 +5,15 @@ S = ROOT/'docs'
 D = json.loads((ROOT/'data/cases.json').read_text())
 C, ST = D['cases'], D['status']
 E = html.escape
+import re as _re
+def slugify(s): return _re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ö','o').replace('é','e')).strip('-')
+for _c in C: _c['url'] = f"/case/{_c['id']}-{slugify(_c['home'])}-{slugify(_c['away'])}-{slugify(_c['short'])}/"
+URL = {c['id']: c['url'] for c in C}
+TR = '/var-error-tracker/'
+TABS = [('board', '', 'The board', 'VAR Error Tracker 26/27 · Every Premier League VAR error | WhistleBlwrs', "Every Premier League VAR error of 2026/27, logged as it happens. {n} so far, each with the footage, the law and the panel's vote."),
+        ('league', 'justice-league/', 'Justice League', "Justice League 26/27 · Which clubs VAR has helped and hurt | WhistleBlwrs", "Every Premier League club ranked by the VAR errors in their favour and against them, 2026/27."),
+        ('race', 'var-dor/', "Race to the VAR d'Or", "Race to the VAR d'Or 26/27 · Most VAR errors by VAR | WhistleBlwrs", "Which Premier League VAR has made the most VAR errors in 2026/27. Every case, named."),
+        ('wte', 'wrong-then-excused/', 'Wrong. Then excused.', "Wrong. Then excused. · The VAR errors the panel left off | WhistleBlwrs", "Cases where the Premier League's own panel said the referee was wrong, then excused VAR.")]
 SITE = 'https://whistleblwrs.com'
 YT = 'https://www.youtube.com/@whistleblwrs'
 BMC = 'https://buymeacoffee.com/whistleblwrs'
@@ -29,11 +38,11 @@ def head(title, desc, path, og):
 </head><body>'''
 
 def top(on):
-    nav = [('Tracker', '/', 'tracker'), ('How we log', '/method/', 'method'), ('Corrections', '/method/#corrections', 'corr')]
+    nav = [('Tracker', TR, 'tracker'), ('How we log', '/how-we-log/', 'method'), ('Corrections', '/how-we-log/#corrections', 'corr')]
     links = ''.join(f'<a href="{h}"{" class=on" if k == on else ""}>{t}</a>' for t, h, k in nav)
     return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · REVIEWING GW{ST['reviewing']}</b></span>
 <span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span></div></div>
-<div class="wrap"><div class="top"><a href="/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
+<div class="wrap"><div class="top"><a href="/var-error-tracker/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
 <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
 
 LONG = dict(id='gTDVruH6I_8', kicker='THE RECORD · 10-WEEK REVIEW', title="All 24 VAR errors so far. Who's top?", runtime='20:28', thumb='/assets/img/review_10wr.jpg')
@@ -45,7 +54,7 @@ def foot():
 <div class="ltxt"><div class="kick">{LONG['kicker']}</div><h2 class="h2">{E(LONG['title'])}</h2><p class="sub2">Every case on this board, in one video. Press play to watch it here.</p>
 <a class="lk" href="https://youtu.be/{LONG['id']}" target="_blank" rel="noopener">Open on YouTube</a></div></div></section>
 <footer><div class="wrap"><div>Independent analysis. Not affiliated with the Premier League or Pro Ref.<br>
-Got one wrong? Tell us on socials. Every change goes in the <a href="/method/#corrections">corrections log</a>.</div>
+Got one wrong? Tell us on socials. Every change goes in the <a href="/how-we-log/#corrections">corrections log</a>.</div>
 <div class="coffee">No sponsors, no club money. If you value the count: <a class="lk gold" href="{BMC}" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div><div class="soc">{soc}<button class="whistle" type="button" aria-label="?"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14h13l9-4v8.5A7.5 7.5 0 1 1 12 21.5"/><circle cx="12" cy="21" r="2.2" fill="currentColor"/><path d="M17 10V7"/></svg></button></div></div></footer>
 <div class="egg" role="dialog" aria-label="Race to the VAR d'Or leader"><img src="/assets/img/trophy.webp" alt="">
 <div class="bv"><s>BALLON</s> VAR D'OR</div><div class="nm">CURRENTLY HOLDING IT</div><div class="who">{E(LEADER)}</div></div>'''
@@ -53,16 +62,16 @@ Got one wrong? Tell us on socials. Every change goes in the <a href="/method/#co
 # ---------- index (tracker)
 chips = ''.join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="false">{E(v)}</button>' for k, v in D['trends'].items())
 excused = sum(c['outcome'] == 'excused' for c in C); agrees = sum(c['outcome'] == 'agrees' for c in C)
-idx = head('VAR Error Tracker 26/27 · Every Premier League VAR error | WhistleBlwrs',
-           f"Every Premier League VAR error of 2026/27, logged as it happens. {len(C)} so far, each with the footage, the law and the panel's vote.", '/', '/assets/og/home.jpg')
-idx += top('tracker') + f'''<main class="wrap">
+def tracker(tab, sub, title, desc):
+  tablinks = ''.join(f'<a href="{TR}{s}" data-t="{k}" role="tab" aria-selected="{str(k == tab).lower()}"' + (' title="The panel said the ref was wrong. Then excused the VAR error."' if k == 'wte' else '') + f'>{E(nm)}</a>' for k, s, nm, _, _ in TABS)
+  idx = head(title, desc.format(n=len(C)), TR + sub, '/assets/og/home.jpg').replace('<body>', f'<body data-tab="{tab}">')
+  idx += top('tracker') + f'''<main class="wrap">
 <section class="hero"><div><div class="kick"><span class="pl">PREMIER LEAGUE <em>26/27</em></span> VAR ERROR TRACKER</div>
 <h1>Every VAR error.<br><span>Logged as it happens.</span></h1>
 <p class="lede">{len(C)} so far. Each one with the footage, the law and what the Premier League's own panel said. You judge.</p>
-<div class="btns"><a class="btn p" href="#board">See the board</a><a class="btn" href="/method/">How we log</a></div></div>
+<div class="btns"><a class="btn p" href="/var-error-tracker/#cork">See the board</a><a class="btn" href="/how-we-log/">How we log</a></div></div>
 <div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{ST['logged_to']}</div></div></section>
-<div class="tabs" role="tablist"><button data-t="board" role="tab">The board</button><button data-t="league" role="tab">Justice League</button>
-<button data-t="race" role="tab">Race to the VAR d'Or</button><button data-t="wte" role="tab" title="The panel said the ref was wrong. Then excused the VAR error.">Wrong. Then excused.</button></div>
+<div class="tabs" role="tablist">{tablinks}</div>
 <section class="tab" id="board"><div class="filters"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button>{chips}
 <select id="club" aria-label="Filter by club"><option value="all">All clubs</option></select>
 <select id="var" aria-label="Filter by VAR"><option value="all">All VARs</option></select>
@@ -90,7 +99,12 @@ idx += top('tracker') + f'''<main class="wrap">
 <div class="counter"><div><b>{agrees}</b><span>THEIR VAR ERRORS</span></div><div class="x"><b>+{excused}</b><span>WRONG. THEN EXCUSED.</span></div><div><b>{agrees + excused}</b><span>THE REAL COUNT</span></div></div>
 <div class="wl" id="wtex"></div></section>
 </main>''' + foot() + '<script>window.DATA=' + json.dumps(D, ensure_ascii=False) + '</script><script src="/assets/app.js"></script></body></html>'
-(S/'index.html').write_text(idx)
+  out = S/TR.strip('/')/sub; out.mkdir(parents=True, exist_ok=True); (out/'index.html').write_text(idx)
+for _t in TABS: tracker(_t[0], _t[1], _t[3], _t[4])
+def redirect(to, canon=None):
+    return f'<!doctype html><meta charset="utf-8"><title>Redirecting…</title><link rel="canonical" href="{SITE}{canon or to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><script>location.replace("{to}"+location.search+location.hash)</script><a href="{to}">Continue</a>'
+# root: forwards to the tracker (old #tab links map to the new pages)
+(S/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>WhistleBlwrs · VAR Error Tracker</title><link rel="canonical" href="' + SITE + TR + '"><meta http-equiv="refresh" content="0; url=' + TR + '"><script>var m={"#league":"justice-league/","#race":"var-dor/","#wte":"wrong-then-excused/"};location.replace("' + TR + '"+(m[location.hash]||"")+location.search)</script><a href="' + TR + '">VAR Error Tracker</a>')
 
 # ---------- case pages
 STAMP = {'agrees': 'PANEL: VAR ERROR', 'excused': 'WRONG. THEN EXCUSED.', 'overturned': 'OVERTURNED', 'other': 'NEVER ASSESSED',
@@ -102,8 +116,8 @@ def ytthumb(u):
     return f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg'
 def prevnext(k):
     a = C[k-1] if k > 0 else None; z = C[k+1] if k+1 < len(C) else None
-    l = f'<a href="/case/{a["id"]}/">← Case {a["id"]} · {E(a["home"])} {a["score"]} {E(a["away"])}</a>' if a else '<span></span>'
-    r = f'<a href="/case/{z["id"]}/">Case {z["id"]} · {E(z["home"])} {z["score"]} {E(z["away"])} →</a>' if z else '<span></span>'
+    l = f'<a href="{a["url"]}">← Case {a["id"]} · {E(a["home"])} {a["score"]} {E(a["away"])}</a>' if a else '<span></span>'
+    r = f'<a href="{z["url"]}">Case {z["id"]} · {E(z["home"])} {z["score"]} {E(z["away"])} →</a>' if z else '<span></span>'
     return l + r
 for k, c in enumerate(C):
     t = f"Case {c['id']} · {c['home']} {c['score']} {c['away']} · {c['short']} | VAR Error Tracker"
@@ -114,8 +128,8 @@ for k, c in enumerate(C):
     lk = ''
     if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
     if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{LONG["id"]}" data-start="{c["review_url"].split("t=")[1]}">▶ In the 10-Week Review · {c["review_ts"]}</button>'
-    if c['linked']: lk += f'<a class="lk gold" href="/case/{c["linked"]}/">Linked: case {c["linked"]} →</a>'
-    lk += f'<a class="lk" href="/?trend={c["trend"]}#board">{E(c["trend_name"])}</a>'
+    if c['linked']: lk += f'<a class="lk gold" href="{URL[c["linked"]]}">Linked: case {c["linked"]} →</a>'
+    lk += f'<a class="lk" href="{TR}?trend={c["trend"]}">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
     if c['short_url']: pid, pst = ytid(c['short_url']), 0
     else: pid, pst = LONG['id'], int(c['review_url'].split('t=')[1])
@@ -126,8 +140,8 @@ for k, c in enumerate(C):
     side += f'<button class="lk share" type="button">Share this case</button>'
     side += f'<div class="follow"><b>Every case, as it happens.</b><a class="lk r" href="{YT}" target="_blank" rel="noopener">Follow on YouTube</a></div>'
     date = (c['date'] + ' · ') if c['date'] else ''
-    p = head(t, d, f"/case/{c['id']}/", f"/assets/og/case-{c['id']}.jpg") + top('tracker') + f'''<main class="wrap">
-<div class="crumb"><a href="/#board">← The board</a> · GW{c['gw']}</div>
+    p = head(t, d, c['url'], f"/assets/og/case-{c['id']}.jpg") + top('tracker') + f'''<main class="wrap">
+<div class="crumb"><a href="/var-error-tracker/">← The board</a> · GW{c['gw']}</div>
 <div class="casegrid"><article class="file"><div class="stamp {c['badge_c']}">{STAMP[c['outcome']]}</div>
 <div class="tag">CASE FILE · GW{c['gw']}</div><div class="cn">{c['id']}</div>
 <div class="fxl">{E(c['home'])} {c['score']} {E(c['away'])}</div><div class="meta">{date}{c['minute']}</div>
@@ -136,10 +150,11 @@ for k, c in enumerate(C):
 <div class="links" style="margin-top:16px">{lk}</div></article>
 <aside class="side">{side}</aside></div>
 <nav class="pn">{prevnext(k)}</nav></main>''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
-    out = S/'case'/c['id']; out.mkdir(parents=True, exist_ok=True); (out/'index.html').write_text(p)
+    out = S/c['url'].strip('/'); out.mkdir(parents=True, exist_ok=True); (out/'index.html').write_text(p)
+    old = S/'case'/c['id']; old.mkdir(parents=True, exist_ok=True); (old/'index.html').write_text(redirect(c['url']))
 
 # ---------- method
-m = head('How we log VAR errors | VAR Error Tracker', 'What counts as a VAR error, and the three sources every case is checked against.', '/method/', '/assets/og/home.jpg')
+m = head('How we log VAR errors | VAR Error Tracker', 'What counts as a VAR error, and the three sources every case is checked against.', '/how-we-log/', '/assets/og/home.jpg')
 m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"><span class="pl">PREMIER LEAGUE <em>26/27</em></span> HOW WE LOG</div>
 <h1 style="font-size:clamp(36px,5vw,60px)">What counts as<br><span>a VAR error</span></h1>
 <p>A VAR error isn't a call you didn't like. It's one of two things: a clear mistake VAR should have fixed and didn't, or a decision VAR stepped in on and got wrong.</p>
@@ -156,16 +171,17 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 <li><b>24 Nov</b> Case 022: red card rescinded by the FA.</li>
 <li><b>21 Nov</b> Cases 005 and 007: minutes corrected from match reports.</li></ul>
 </div></main>''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
-(S/'method').mkdir(exist_ok=True); (S/'method'/'index.html').write_text(m)
+(S/'how-we-log').mkdir(exist_ok=True); (S/'how-we-log'/'index.html').write_text(m)
+(S/'method').mkdir(exist_ok=True); (S/'method'/'index.html').write_text(redirect('/how-we-log/'))
 print('built', len(C), 'case pages; leader', LEADER)
 
 # ---------- sitemap, robots, 404, domain
-urls = ['/', '/method/'] + [f"/case/{c['id']}/" for c in C]
+urls = [TR + t[1] for t in TABS] + ['/how-we-log/'] + [c['url'] for c in C]
 (S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in urls) + '</urlset>\n')
 (S/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 (S/'CNAME').write_text('whistleblwrs.com\n'); (S/'.nojekyll').write_text('')
 nf = head('Not found | VAR Error Tracker', 'Page not found.', '/404.html', '/assets/og/home.jpg') + top('') + f'''<main class="wrap"><div class="prose" style="padding:60px 0">
 <div class="kick">ERROR 404</div><h1>No case <span>here.</span></h1><p>This page doesn't exist. The board does.</p>
-<div class="btns"><a class="btn p" href="/">Back to the board</a></div></div></main>''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
+<div class="btns"><a class="btn p" href="/var-error-tracker/">Back to the board</a></div></div></main>''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
 (S/'404.html').write_text(nf)
 print('extras written')

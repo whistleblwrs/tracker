@@ -13,10 +13,12 @@ const D=window.DATA, C=D.cases, $=s=>document.querySelector(s);
 const sur=n=>{if(!n)return'';const p=n.split(' ');return p[p.length-1]};
 const latest=C[C.length-1].id;
 // ---------- tabs
-const tabs=[...document.querySelectorAll('.tabs button')];
+const tabs=[...document.querySelectorAll('.tabs a')];
+const TITLES={};
 function openTab(id){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id))}
-tabs.forEach(b=>b.addEventListener('click',()=>{openTab(b.dataset.t);history.replaceState(null,'',location.search+'#'+b.dataset.t)}));
+tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();openTab(b.dataset.t);history.pushState({t:b.dataset.t},'',b.getAttribute('href')+location.search)}));
+addEventListener('popstate',()=>{const a=tabs.find(x=>location.pathname===x.getAttribute('href'));openTab(a?a.dataset.t:'board')});
 // ---------- board
 const cols=$('#cols'), cards={};
 const maxGW=D.status.logged_to;cols.style.setProperty('--gws',maxGW);
@@ -28,7 +30,7 @@ for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className=
    '<span class="no">'+c.id+'</span><span class="fx">'+c.hc+' '+c.score+' '+c.ac+'</span>'+
    '<span class="vr">VAR · '+sur(c.var)+'</span>'+(c.rc?'<span class="rc">⚠ Could change result</span>':'')+'<span class="bd '+c.badge_c+'">'+c.badge+'</span>';
   b.setAttribute('aria-label','Case '+c.id+', '+c.home+' '+c.score+' '+c.away+', '+c.short+', VAR '+c.var);
-  b.addEventListener('click',()=>{location.href='/case/'+c.id+'/'});
+  b.addEventListener('click',()=>{location.href=c.url});
   b.addEventListener('mouseenter',()=>pop(c,b));b.addEventListener('focus',()=>pop(c,b));
   b.addEventListener('mouseleave',hidePop);b.addEventListener('blur',hidePop);
   st.appendChild(b);cards[c.id]=b});
@@ -43,7 +45,7 @@ function pop(c,b){if(matchMedia('(hover:none)').matches)return;clearTimeout(ht);
  P.innerHTML='<div class="pth" style="background-image:url('+thumb(c)+'),url(/assets/og/case-'+c.id+'.jpg)"><span class="pplay">▶</span></div>'+
  '<div class="pbody"><div class="pno">'+c.id+' <span>GW'+c.gw+' · '+c.minute+'</span></div><div class="pfx">'+c.home+' '+c.score+' '+c.away+'</div>'+
  '<div class="pw">'+c.short+' · VAR '+c.var+'</div><div class="ppan"><b>Panel:</b> '+c.plain+'</div>'+
- (c.linked?'<div class="plink">Linked: case '+c.linked+'</div>':'')+'<a class="go" href="/case/'+c.id+'/">Open case file →</a></div>';
+ (c.linked?'<div class="plink">Linked: case '+c.linked+'</div>':'')+'<a class="go" href="'+c.url+'">Open case file →</a></div>';
  P.hidden=false;const r=b.getBoundingClientRect(),pw=P.offsetWidth,ph=P.offsetHeight;
  let x=r.right+12+scrollX;if(r.right+12+pw>innerWidth-8)x=r.left-12-pw+scrollX;
  let y=r.top+scrollY-10;y=Math.max(scrollY+8,Math.min(y,scrollY+innerHeight-ph-8));
@@ -71,7 +73,7 @@ function apply(push){let n=0;const club=nameOf(clubs,F.club),vr=nameOf(vars,F.va
  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===F.trend));$('#rc').setAttribute('aria-pressed',F.rc);
  $('#club').value=F.club;$('#var').value=F.var;$('#panel').value=F.panel;
  if(push){const q=new URLSearchParams();['trend','club','var','panel'].forEach(k=>{if(F[k]!=='all')q.set(k,F[k])});if(F.rc)q.set('rc','1');
-  history.replaceState(null,'',(q.toString()?'?'+q:location.pathname)+(location.hash||''))}}
+  history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+(location.hash||''))}}
 chips.forEach(ch=>ch.addEventListener('click',()=>{F.trend=ch.dataset.f;apply(true)}));
 ['club','var','panel'].forEach(k=>$('#'+k).addEventListener('change',e=>{F[k]=e.target.value;apply(true)}));
 $('#rc').addEventListener('click',()=>{F.rc=!F.rc;apply(true)});
@@ -84,7 +86,7 @@ if(PAN[Q.get('panel')])F.panel=Q.get('panel');
 if(Q.get('rc')==='1')F.rc=true;
 apply(false);
 // ---------- hover previews (league + race)
-const mini=(c,cls)=>'<a class="mini '+cls+'" href="/case/'+c.id+'/"><b>'+c.id+'</b> '+c.hc+' '+c.score+' '+c.ac+'<span>'+c.short+'</span></a>';
+const mini=(c,cls)=>'<a class="mini '+cls+'" href="'+c.url+'"><b>'+c.id+'</b> '+c.hc+' '+c.score+' '+c.ac+'<span>'+c.short+'</span></a>';
 const mobile=()=>matchMedia('(hover:none)').matches;
 function hoverRows(rows,target,render){let t=null;
  rows.forEach(r=>{r.addEventListener('mouseenter',()=>{if(mobile())return;clearTimeout(t);t=setTimeout(()=>{rows.forEach(x=>x.classList.toggle('hov',x===r));target.innerHTML=render(r.dataset.k)},450)});
@@ -96,25 +98,25 @@ function hoverRows(rows,target,render){let t=null;
 // ---------- Justice League
 const net={};clubs.forEach(k=>net[k]=0);C.forEach(c=>{net[c.helped]=(net[c.helped]||0)+1;net[c.hurt]=(net[c.hurt]||0)-1});
 const lg=Object.entries(net).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),mx=Math.max(...lg.map(x=>Math.abs(x[1])));
-$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/?club='+slug(k)+'#board"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
+$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/var-error-tracker/?club='+slug(k)+'"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
  '</span><span class="pos">'+(v>0?'<i style="width:'+(v/mx*100)+'%"></i>':'')+'</span><span class="v '+(v>0?'p':v<0?'n':'')+'">'+(v>0?'+':'')+v+'</span></a>').join('');
 hoverRows([...document.querySelectorAll('#lgx .lr')],$('#lgprev'),k=>{const f=C.filter(c=>c.helped===k),a=C.filter(c=>c.hurt===k),n=f.length-a.length;
  return '<div class="ph"><b>'+k+'</b> <span class="'+(n>0?'p':n<0?'n':'')+'">'+(n>0?'+':'')+n+'</span></div>'+
  '<div class="pcol"><div class="pl p">In their favour · '+f.length+'</div>'+(f.map(c=>mini(c,'for')).join('')||'<p class="prevhint">None</p>')+'</div>'+
  '<div class="pcol"><div class="pl n">Against them · '+a.length+'</div>'+(a.map(c=>mini(c,'against')).join('')||'<p class="prevhint">None</p>')+'</div>'+
- '<a class="go" href="/?club='+slug(k)+'#board">See on the board →</a>'});
+ '<a class="go" href="/var-error-tracker/?club='+slug(k)+'">See on the board →</a>'});
 // ---------- VAR d'Or race
 const vt={};C.forEach(c=>{vt[c.var]=vt[c.var]||{e:0,r:0};vt[c.var].e++;if(c.rc)vt[c.var].r++});
 const race=Object.entries(vt).sort((a,b)=>b[1].e-a[1].e||b[1].r-a[1].r||a[0].localeCompare(b[0]));
-$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" data-k="'+k+'" href="/?var='+slug(k)+'#board"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
+$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" data-k="'+k+'" href="/var-error-tracker/?var='+slug(k)+'"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
 hoverRows([...document.querySelectorAll('#racex .rr')],$('#raceprev'),k=>{const cs=C.filter(c=>c.var===k);
  return '<div class="ph"><b>'+k+'</b> <span>'+cs.length+' VAR error'+(cs.length>1?'s':'')+'</span></div><div class="pcol">'+cs.map(c=>mini(c,'b-'+c.badge_c)).join('')+'</div>'+
- '<a class="go" href="/?var='+slug(k)+'#board">See on the board →</a>'});
+ '<a class="go" href="/var-error-tracker/?var='+slug(k)+'">See on the board →</a>'});
 // ---------- Wrong. Then excused.
-$('#wtex').innerHTML=C.filter(c=>c.outcome==='excused').map(c=>'<a class="wc" href="/case/'+c.id+'/"><div class="t"><b>'+c.id+'</b>'+c.home+' '+c.score+' '+c.away+'</div>'+
+$('#wtex').innerHTML=C.filter(c=>c.outcome==='excused').map(c=>'<a class="wc" href="'+c.url+'"><div class="t"><b>'+c.id+'</b>'+c.home+' '+c.score+' '+c.away+'</div>'+
  '<div class="s">'+c.plain+'</div><div class="q">'+c.short+' · GW'+c.gw+' · VAR '+c.var+'</div></a>').join('');
 // ---------- start
-const T=['board','league','race','wte'];const go=()=>{const h=location.hash.slice(1);openTab(T.includes(h)?h:'board')};go();addEventListener('hashchange',go);
+openTab(document.body.dataset.tab||'board');
 })();
 // Share button (case pages)
 (()=>{const b=document.querySelector('.share');if(!b)return;b.addEventListener('click',async()=>{const u=location.href.split('?')[0];

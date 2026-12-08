@@ -36,8 +36,8 @@ h1 span{color:var(--red)}
 .bigcount{text-align:right}.bigcount .n{font:400 120px/.85 var(--display);color:var(--paper)}.bigcount .l{font:400 18px/1 var(--label);letter-spacing:2px;color:var(--muted)}
 /* tabs */
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:8px;overflow-x:auto}
-.tabs button{font:400 20px/1 var(--label);letter-spacing:1px;background:none;border:0;color:var(--muted);padding:12px 14px 10px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.tabs a{text-decoration:none;font:400 20px/1 var(--label);letter-spacing:1px;background:none;border:0;color:var(--muted);padding:12px 14px 10px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs a[aria-selected=true]{color:var(--ink);border-color:var(--red)}
 .tab{display:none;padding:18px 0 10px}.tab.on{display:block}
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
