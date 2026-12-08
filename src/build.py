@@ -34,13 +34,13 @@ def top(on):
     return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · REVIEWING GW{ST['reviewing']}</b></span>
 <span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span></div></div>
 <div class="wrap"><div class="top"><a href="/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
-<details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
+<details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
 
 def foot():
-    soc = ''.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOC)
+    soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOC)
     return f'''<footer><div class="wrap"><div>Independent analysis. Not affiliated with the Premier League or Pro Ref.<br>
 Got one wrong? Tell us on socials. Every change goes in the <a href="/method/#corrections">corrections log</a>.</div>
-<div class="coffee">No sponsors, no club money. If you value the count: <a class="lk gold" href="{BMC}" rel="noopener">&#9749; Buy me a coffee</a></div><div class="soc">{soc}<button class="whistle" type="button" aria-label="?"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14h13l9-4v8.5A7.5 7.5 0 1 1 12 21.5"/><circle cx="12" cy="21" r="2.2" fill="currentColor"/><path d="M17 10V7"/></svg></button></div></div></footer>
+<div class="coffee">No sponsors, no club money. If you value the count: <a class="lk gold" href="{BMC}" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div><div class="soc">{soc}<button class="whistle" type="button" aria-label="?"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14h13l9-4v8.5A7.5 7.5 0 1 1 12 21.5"/><circle cx="12" cy="21" r="2.2" fill="currentColor"/><path d="M17 10V7"/></svg></button></div></div></footer>
 <div class="egg" role="dialog" aria-label="Race to the VAR d'Or leader"><img src="/assets/img/trophy.webp" alt="">
 <div class="bv"><s>BALLON</s> VAR D'OR</div><div class="nm">CURRENTLY HOLDING IT</div><div class="who">{E(LEADER)}</div></div>'''
 
@@ -65,17 +65,18 @@ idx += top('tracker') + f'''<main class="wrap">
 <span class="flt-note" id="fnote"></span></div>
 <div class="howto"><div class="card demo" aria-hidden="true"><span class="pin"></span><span class="no">023</span><span class="fx">ARS 2–2 MCI</span><span class="vr">VAR · England</span><span class="bd gold">Panel: pending</span></div>
 <ol><li><b>Case number</b> in the order we logged them</li><li><b>The match</b> and final score</li><li><b>The VAR</b> on the day</li><li><b>What the Premier League's panel said</b> (colour key below the board)</li></ol>
-<p>Tap any card for the full case: footage, the law, the panel's vote and our verdict.</p></div>
+<p>Hover over a card for a preview. Click it for the full case: footage, the law, the panel's vote and our verdict.</p></div>
 <div class="scroller"><div class="cork" id="cork"><div class="lawtag">IFAB LAW 12</div><div class="cols" id="cols"></div>
 <div class="boardfoot"><div class="k"><span><i class="sw" style="background:var(--kmi)"></i>Panel: VAR error</span><span><i class="sw" style="background:var(--red)"></i>Panel: ref wrong / overturned</span>
 <span><i class="sw" style="background:#6a5d50"></i>Panel disagrees / not listed</span><span><i class="sw" style="background:var(--gold)"></i>Pending</span><span>&#9888; = could have changed a result</span><span>Gold glow = linked case</span></div>
 <div class="n">{len(C)}</div></div></div></div>
-<div class="detail" id="detail"><span class="dm">Tap any card for the case.</span></div></section>
-<section class="tab" id="league"><div style="max-width:760px"><div><h2 class="h2">Who VAR has <span>helped</span>. And hurt.</h2>
-<p class="sub2">+1 for every VAR error in a club's favour, −1 for every one against.</p><div class="lg" id="lgx"></div></div></div></section>
+<div class="pop" id="pop" role="tooltip" hidden></div></section>
+<section class="tab" id="league"><div class="two"><div><h2 class="h2">Who VAR has <span>helped</span>. And hurt.</h2>
+<p class="sub2">+1 for every VAR error in a club's favour, −1 for every one against.</p><div class="lg" id="lgx"></div></div>
+<aside class="prev" id="lgprev"><p class="prevhint">Hover over a club to see its cases.<br>Click to see them on the board.</p></aside></div></section>
 <section class="tab" id="race"><div class="two"><div><h2 class="h2">Race to the <span>VAR d'Or</span></h2>
 <p class="sub2">VAR errors as the VAR on the day. Tie-break: errors that could have changed a result.</p><div class="race" id="racex"></div></div>
-<div style="text-align:center"><img src="/assets/img/trophy.webp" alt="The VAR d'Or trophy" style="max-height:420px;filter:drop-shadow(0 10px 30px rgba(212,167,44,.25))"></div></div></section>
+<aside class="prev" id="raceprev"><div class="prevdef" style="text-align:center"><img src="/assets/img/trophy.webp" alt="The VAR d'Or trophy" style="max-height:380px;filter:drop-shadow(0 10px 30px rgba(212,167,44,.25))"><p class="prevhint">Hover over a VAR to see their cases.</p></div></aside></div></section>
 <section class="tab" id="wte"><p class="hint">The panel said the ref was wrong. Then excused the VAR error.</p><div class="wte-intro"><div class="big">Wrong. <span>Then excused.</span></div>
 <p>In six cases this season, the Premier League's own panel ruled the referee got it wrong, then ruled VAR was right to do nothing.</p>
 <p>Their official count of VAR errors is {agrees}. Add the {excused} they admit were wrong and it doubles to {agrees + excused}. They did the hard part, saw it was wrong, then left it off the list. So we're keeping the list for them.</p>
@@ -105,17 +106,17 @@ for k, c in enumerate(C):
              ('AVAR', c['avar'] or '—'), ('The panel said', c['plain']), ('Trend', c['trend_name']), ('Could have changed the result', 'Yes' if c['rc'] else 'No')]
     fh = ''.join(f'<div><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in facts)
     lk = ''
-    if c['short_url']: lk += f'<a class="lk r" href="{c["short_url"]}" rel="noopener">▶ Watch the case</a>'
-    if c['review_url']: lk += f'<a class="lk" href="{c["review_url"]}" rel="noopener">In the 10-Week Review · {c["review_ts"]}</a>'
+    if c['short_url']: lk += f'<a class="lk r" href="{c["short_url"]}" target="_blank" rel="noopener">▶ Watch the case</a>'
+    if c['review_url']: lk += f'<a class="lk" href="{c["review_url"]}" target="_blank" rel="noopener">In the 10-Week Review · {c["review_ts"]}</a>'
     if c['linked']: lk += f'<a class="lk gold" href="/case/{c["linked"]}/">Linked: case {c["linked"]} →</a>'
     lk += f'<a class="lk" href="/?trend={c["trend"]}#board">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
-    side = f'''<a class="vid" href="{vid}" rel="noopener" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
+    side = f'''<a class="vid" href="{vid}" target="_blank" rel="noopener" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
 <span class="cap">Watch case {c['id']} on YouTube</span></a>'''
     if c['official']: side += f'<div class="box off"><div class="bl">THE OFFICIAL LINE</div>{quotes(c["official"])}</div>'
     if c['pundit']: side += f'<div class="box pun"><div class="bl">WHAT THEY SAID</div>{quotes(c["pundit"])}</div>'
     side += f'<button class="lk share" type="button">Share this case</button>'
-    side += f'<div class="follow"><b>Every case, as it happens.</b><a class="lk r" href="{YT}" rel="noopener">Follow on YouTube</a></div>'
+    side += f'<div class="follow"><b>Every case, as it happens.</b><a class="lk r" href="{YT}" target="_blank" rel="noopener">Follow on YouTube</a></div>'
     date = (c['date'] + ' · ') if c['date'] else ''
     p = head(t, d, f"/case/{c['id']}/", f"/assets/og/case-{c['id']}.jpg") + top('tracker') + f'''<main class="wrap">
 <div class="crumb"><a href="/#board">← The board</a> · GW{c['gw']}</div>

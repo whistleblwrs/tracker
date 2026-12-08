@@ -24,15 +24,29 @@ for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className=
    '<span class="no">'+c.id+'</span><span class="fx">'+c.hc+' '+c.score+' '+c.ac+'</span>'+
    '<span class="vr">VAR · '+sur(c.var)+'</span>'+(c.rc?'<span class="rc">⚠ Could change result</span>':'')+'<span class="bd '+c.badge_c+'">'+c.badge+'</span>';
   b.setAttribute('aria-label','Case '+c.id+', '+c.home+' '+c.score+' '+c.away+', '+c.short+', VAR '+c.var);
-  b.addEventListener('click',()=>{if(matchMedia('(max-width:820px)').matches){location.href='/case/'+c.id+'/';return}show(c,b)});
+  b.addEventListener('click',()=>{location.href='/case/'+c.id+'/'});
+  b.addEventListener('mouseenter',()=>pop(c,b));b.addEventListener('focus',()=>pop(c,b));
+  b.addEventListener('mouseleave',hidePop);b.addEventListener('blur',hidePop);
   st.appendChild(b);cards[c.id]=b});
  if(!st.children.length)st.innerHTML='<div class="none">Checked.<br>None.</div>';
  col.appendChild(st);cols.appendChild(col)}
-function show(c,b){document.querySelectorAll('.card.sel,.card.link').forEach(x=>x.classList.remove('sel','link'));b.classList.add('sel');
+const ytid=u=>u?(u.includes('/shorts/')?u.split('/shorts/')[1]:u.split('youtu.be/')[1].split('?')[0]):null;
+const thumb=c=>c.short_url?'https://i.ytimg.com/vi/'+ytid(c.short_url)+'/hqdefault.jpg':'/assets/og/case-'+c.id+'.jpg';
+const P=$('#pop');let ht=null;
+function pop(c,b){if(matchMedia('(hover:none)').matches)return;clearTimeout(ht);
+ document.querySelectorAll('.card.sel,.card.link').forEach(x=>x.classList.remove('sel','link'));b.classList.add('sel');
  if(c.linked&&cards[c.linked])cards[c.linked].classList.add('link');
- $('#detail').innerHTML='<span class="dn">'+c.id+'</span><div><div class="dt">'+c.home+' '+c.score+' '+c.away+' · GW'+c.gw+' · '+c.minute+'</div>'+
- '<div class="dm">On the day: '+c.on_day+' · What went wrong: '+c.short+' · VAR '+c.var+'</div><div class="dm"><b>Panel:</b> '+c.plain+
- (c.linked?' · <b style="color:#f0cf6e">Linked: case '+c.linked+'</b>':'')+'</div></div><a class="go" href="/case/'+c.id+'/">Open case file →</a>'}
+ P.innerHTML='<div class="pth" style="background-image:url('+thumb(c)+'),url(/assets/og/case-'+c.id+'.jpg)"><span class="pplay">▶</span></div>'+
+ '<div class="pbody"><div class="pno">'+c.id+' <span>GW'+c.gw+' · '+c.minute+'</span></div><div class="pfx">'+c.home+' '+c.score+' '+c.away+'</div>'+
+ '<div class="pw">'+c.short+' · VAR '+c.var+'</div><div class="ppan"><b>Panel:</b> '+c.plain+'</div>'+
+ (c.linked?'<div class="plink">Linked: case '+c.linked+'</div>':'')+'<a class="go" href="/case/'+c.id+'/">Open case file →</a></div>';
+ P.hidden=false;const r=b.getBoundingClientRect(),pw=P.offsetWidth,ph=P.offsetHeight;
+ let x=r.right+12+scrollX;if(r.right+12+pw>innerWidth-8)x=r.left-12-pw+scrollX;
+ let y=r.top+scrollY-10;y=Math.max(scrollY+8,Math.min(y,scrollY+innerHeight-ph-8));
+ P.style.left=x+'px';P.style.top=y+'px'}
+function hidePop(){ht=setTimeout(()=>{P.hidden=true;document.querySelectorAll('.card.sel,.card.link').forEach(x=>x.classList.remove('sel','link'))},180)}
+P.addEventListener('mouseenter',()=>clearTimeout(ht));P.addEventListener('mouseleave',hidePop);
+document.body.appendChild(P);
 // ---------- filters (all shareable in the URL)
 const F={trend:'all',club:'all',var:'all',panel:'all',rc:false};
 const chips=[...document.querySelectorAll('.chip[data-f]')];
@@ -65,15 +79,33 @@ if(vars.some(n=>slug(n)===Q.get('var')))F.var=Q.get('var');
 if(PAN[Q.get('panel')])F.panel=Q.get('panel');
 if(Q.get('rc')==='1')F.rc=true;
 apply(false);
+// ---------- hover previews (league + race)
+const mini=(c,cls)=>'<a class="mini '+cls+'" href="/case/'+c.id+'/"><b>'+c.id+'</b> '+c.hc+' '+c.score+' '+c.ac+'<span>'+c.short+'</span></a>';
+const mobile=()=>matchMedia('(hover:none)').matches;
+function hoverRows(rows,target,render){let t=null;
+ rows.forEach(r=>{r.addEventListener('mouseenter',()=>{if(mobile())return;clearTimeout(t);t=setTimeout(()=>{rows.forEach(x=>x.classList.toggle('hov',x===r));target.innerHTML=render(r.dataset.k)},450)});
+  r.addEventListener('mouseleave',()=>clearTimeout(t));
+  r.addEventListener('click',e=>{if(!mobile())return;const nx=r.nextElementSibling;
+   if(nx&&nx.classList.contains('inl')){if(r.classList.contains('open'))return;}
+   e.preventDefault();document.querySelectorAll('.inl').forEach(x=>x.remove());rows.forEach(x=>x.classList.remove('open'));
+   r.classList.add('open');const d=document.createElement('div');d.className='inl';d.innerHTML=render(r.dataset.k);r.after(d)})})}
 // ---------- Justice League
 const net={};C.forEach(c=>{net[c.helped]=(net[c.helped]||0)+1;net[c.hurt]=(net[c.hurt]||0)-1});
 const lg=Object.entries(net).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),mx=Math.max(...lg.map(x=>Math.abs(x[1])));
-$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" href="/?club='+slug(k)+'#board"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
+$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/?club='+slug(k)+'#board"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
  '</span><span class="pos">'+(v>0?'<i style="width:'+(v/mx*100)+'%"></i>':'')+'</span><span class="v '+(v>0?'p':v<0?'n':'')+'">'+(v>0?'+':'')+v+'</span></a>').join('');
+hoverRows([...document.querySelectorAll('#lgx .lr')],$('#lgprev'),k=>{const f=C.filter(c=>c.helped===k),a=C.filter(c=>c.hurt===k),n=f.length-a.length;
+ return '<div class="ph"><b>'+k+'</b> <span class="'+(n>0?'p':n<0?'n':'')+'">'+(n>0?'+':'')+n+'</span></div>'+
+ '<div class="pcol"><div class="pl p">In their favour · '+f.length+'</div>'+(f.map(c=>mini(c,'for')).join('')||'<p class="prevhint">None</p>')+'</div>'+
+ '<div class="pcol"><div class="pl n">Against them · '+a.length+'</div>'+(a.map(c=>mini(c,'against')).join('')||'<p class="prevhint">None</p>')+'</div>'+
+ '<a class="go" href="/?club='+slug(k)+'#board">See on the board →</a>'});
 // ---------- VAR d'Or race
 const vt={};C.forEach(c=>{vt[c.var]=vt[c.var]||{e:0,r:0};vt[c.var].e++;if(c.rc)vt[c.var].r++});
 const race=Object.entries(vt).sort((a,b)=>b[1].e-a[1].e||b[1].r-a[1].r||a[0].localeCompare(b[0]));
-$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" href="/?var='+slug(k)+'#board"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
+$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" data-k="'+k+'" href="/?var='+slug(k)+'#board"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
+hoverRows([...document.querySelectorAll('#racex .rr')],$('#raceprev'),k=>{const cs=C.filter(c=>c.var===k);
+ return '<div class="ph"><b>'+k+'</b> <span>'+cs.length+' VAR error'+(cs.length>1?'s':'')+'</span></div><div class="pcol">'+cs.map(c=>mini(c,'b-'+c.badge_c)).join('')+'</div>'+
+ '<a class="go" href="/?var='+slug(k)+'#board">See on the board →</a>'});
 // ---------- Wrong. Then excused.
 $('#wtex').innerHTML=C.filter(c=>c.outcome==='excused').map(c=>'<a class="wc" href="/case/'+c.id+'/"><div class="t"><b>'+c.id+'</b>'+c.home+' '+c.score+' '+c.away+'</div>'+
  '<div class="s">'+c.plain+'</div><div class="q">'+c.short+' · GW'+c.gw+' · VAR '+c.var+'</div></a>').join('');
@@ -86,3 +118,5 @@ const T=['board','league','race','wte'];const go=()=>{const h=location.hash.slic
 // Trophy easter egg (every page)
 (()=>{const w=document.querySelector('.whistle'),e=document.querySelector('.egg');if(!w||!e)return;
  w.addEventListener('click',()=>e.classList.add('on'));e.addEventListener('click',()=>e.classList.remove('on'))})();
+// External links open in a new tab
+document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host!==location.host){a.target='_blank';a.rel='noopener'}});
