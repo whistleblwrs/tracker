@@ -35,6 +35,7 @@ R = [
  ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'Pending (R12)','pending','handball'),
 ]
 
+CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
 TRENDS = {'goal':'Goal or no goal?','red':'Red or not?','hold':'Hold or no hold?','pen':'Pen or no pen?','handball':'Handball or not?'}
 OUTCOME = {  # badge on every card
  'agrees':('Panel: VAR error','kmi'), 'excused':('Ref wrong · VAR excused','red'),
@@ -90,5 +91,5 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
 
 status = dict(logged_to=13, reviewing=14, under_review=None, panel_watch='R12 due · 023', updated='8 Dec 2026',
               next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
-(ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, cases=cases), ensure_ascii=False, indent=1))
+(ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))
 print(len(cases), 'cases;', sum(1 for c in cases if c['verdict']), 'with verdicts')

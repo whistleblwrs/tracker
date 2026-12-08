@@ -56,7 +56,7 @@ const F={trend:'all',club:'all',var:'all',panel:'all',rc:false};
 const chips=[...document.querySelectorAll('.chip[data-f]')];
 const fill=(sel,vals)=>vals.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;sel.appendChild(o)});
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const clubs=[...new Set(C.flatMap(c=>[c.home,c.away]))].sort(),vars=[...new Set(C.map(c=>c.var))].sort((a,b)=>sur(a).localeCompare(sur(b)));
+const clubs=(D.clubs||[...new Set(C.flatMap(c=>[c.home,c.away]))]).slice().sort(),vars=[...new Set(C.map(c=>c.var))].sort((a,b)=>sur(a).localeCompare(sur(b)));
 fill($('#club'),clubs.map(n=>[slug(n),n]));fill($('#var'),vars.map(n=>[slug(n),n]));
 const PAN={agrees:'Panel: VAR error',excused:'Wrong. Then excused.',disagrees:'Panel disagrees',notlisted:'Not listed',pending:'Pending'};
 fill($('#panel'),Object.entries(PAN));
@@ -94,7 +94,7 @@ function hoverRows(rows,target,render){let t=null;
    e.preventDefault();document.querySelectorAll('.inl').forEach(x=>x.remove());rows.forEach(x=>x.classList.remove('open'));
    r.classList.add('open');const d=document.createElement('div');d.className='inl';d.innerHTML=render(r.dataset.k);r.after(d)})})}
 // ---------- Justice League
-const net={};C.forEach(c=>{net[c.helped]=(net[c.helped]||0)+1;net[c.hurt]=(net[c.hurt]||0)-1});
+const net={};clubs.forEach(k=>net[k]=0);C.forEach(c=>{net[c.helped]=(net[c.helped]||0)+1;net[c.hurt]=(net[c.hurt]||0)-1});
 const lg=Object.entries(net).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),mx=Math.max(...lg.map(x=>Math.abs(x[1])));
 $('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/?club='+slug(k)+'#board"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
  '</span><span class="pos">'+(v>0?'<i style="width:'+(v/mx*100)+'%"></i>':'')+'</span><span class="v '+(v>0?'p':v<0?'n':'')+'">'+(v>0?'+':'')+v+'</span></a>').join('');
