@@ -36,9 +36,15 @@ def top(on):
 <div class="wrap"><div class="top"><a href="/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
 <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
 
+LONG = dict(id='gTDVruH6I_8', kicker='THE RECORD · 10-WEEK REVIEW', title="All 24 VAR errors so far. Who's top?", runtime='20:28', thumb='/assets/img/review_10wr.jpg')
+def ytid(u):
+    return u.split('/shorts/')[-1] if '/shorts/' in u else u.split('youtu.be/')[-1].split('?')[0]
 def foot():
     soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOC)
-    return f'''<footer><div class="wrap"><div>Independent analysis. Not affiliated with the Premier League or Pro Ref.<br>
+    return f'''<section class="long"><div class="wrap"><div class="lite" data-yt="{LONG['id']}" style="background-image:url({LONG['thumb']})"><span class="play">▶</span><span class="rt">{LONG['runtime']}</span></div>
+<div class="ltxt"><div class="kick">{LONG['kicker']}</div><h2 class="h2">{E(LONG['title'])}</h2><p class="sub2">Every case on this board, in one video. Press play to watch it here.</p>
+<a class="lk" href="https://youtu.be/{LONG['id']}" target="_blank" rel="noopener">Open on YouTube</a></div></div></section>
+<footer><div class="wrap"><div>Independent analysis. Not affiliated with the Premier League or Pro Ref.<br>
 Got one wrong? Tell us on socials. Every change goes in the <a href="/method/#corrections">corrections log</a>.</div>
 <div class="coffee">No sponsors, no club money. If you value the count: <a class="lk gold" href="{BMC}" target="_blank" rel="noopener">&#9749; Buy me a coffee</a></div><div class="soc">{soc}<button class="whistle" type="button" aria-label="?"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14h13l9-4v8.5A7.5 7.5 0 1 1 12 21.5"/><circle cx="12" cy="21" r="2.2" fill="currentColor"/><path d="M17 10V7"/></svg></button></div></div></footer>
 <div class="egg" role="dialog" aria-label="Race to the VAR d'Or leader"><img src="/assets/img/trophy.webp" alt="">
@@ -106,13 +112,15 @@ for k, c in enumerate(C):
              ('AVAR', c['avar'] or '—'), ('The panel said', c['plain']), ('Trend', c['trend_name']), ('Could have changed the result', 'Yes' if c['rc'] else 'No')]
     fh = ''.join(f'<div><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in facts)
     lk = ''
-    if c['short_url']: lk += f'<a class="lk r" href="{c["short_url"]}" target="_blank" rel="noopener">▶ Watch the case</a>'
-    if c['review_url']: lk += f'<a class="lk" href="{c["review_url"]}" target="_blank" rel="noopener">In the 10-Week Review · {c["review_ts"]}</a>'
+    if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
+    if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{LONG["id"]}" data-start="{c["review_url"].split("t=")[1]}">▶ In the 10-Week Review · {c["review_ts"]}</button>'
     if c['linked']: lk += f'<a class="lk gold" href="/case/{c["linked"]}/">Linked: case {c["linked"]} →</a>'
     lk += f'<a class="lk" href="/?trend={c["trend"]}#board">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
-    side = f'''<a class="vid" href="{vid}" target="_blank" rel="noopener" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
-<span class="cap">Watch case {c['id']} on YouTube</span></a>'''
+    if c['short_url']: pid, pst = ytid(c['short_url']), 0
+    else: pid, pst = LONG['id'], int(c['review_url'].split('t=')[1])
+    side = f'''<div class="vid lite" id="player" data-yt="{pid}" data-start="{pst}" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
+<span class="cap">Watch case {c['id']}</span></div>'''
     if c['official']: side += f'<div class="box off"><div class="bl">THE OFFICIAL LINE</div>{quotes(c["official"])}</div>'
     if c['pundit']: side += f'<div class="box pun"><div class="bl">WHAT THEY SAID</div>{quotes(c["pundit"])}</div>'
     side += f'<button class="lk share" type="button">Share this case</button>'
