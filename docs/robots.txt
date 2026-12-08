@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://whistleblwrs.com/sitemap.xml
