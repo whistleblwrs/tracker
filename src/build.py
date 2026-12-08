@@ -4,6 +4,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = ROOT/'docs'
 D = json.loads((ROOT/'data/cases.json').read_text())
 C, ST = D['cases'], D['status']
+for _c in C: _c.pop('avar', None)  # AVARs hidden on the site for now (AL, 8 Dec); still logged in the master log
 E = html.escape
 import re as _re
 def slugify(s): return _re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ö','o').replace('é','e')).strip('-')
@@ -123,7 +124,7 @@ for k, c in enumerate(C):
     t = f"Case {c['id']} · {c['home']} {c['score']} {c['away']} · {c['short']} | VAR Error Tracker"
     d = f"GW{c['gw']} · {c['minute']} · On the day: {c['on_day']}. VAR: {c['var']}. Panel: {c['panel']}."
     facts = [('On the day', c['on_day']), ('What went wrong', c['short']), ('VAR', c['var']), ('Referee', c['ref'] or '—'),
-             ('AVAR', c['avar'] or '—'), ('The panel said', c['plain']), ('Trend', c['trend_name']), ('Could have changed the result', 'Yes' if c['rc'] else 'No')]
+             ('The panel said', c['plain']), ('Trend', c['trend_name']), ('Could have changed the result', 'Yes' if c['rc'] else 'No')]
     fh = ''.join(f'<div><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in facts)
     lk = ''
     if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
