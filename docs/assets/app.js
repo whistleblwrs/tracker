@@ -141,9 +141,9 @@ document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host
   box.querySelector('.fansn').textContent=t&&n>=MIN?n+' votes':'';res.hidden=false}
  function flash(v){const L=LINES[v];card.className='vcard '+L.c;card.innerHTML='<div class="cardshape"></div><div><b>'+L.t+'</b><span>'+L.s+'</span></div>';card.hidden=false}
  async function vote(v){btns.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('picked',b.dataset.v===v)});
-  flash(v);try{localStorage.setItem(KEY,v)}catch(e){}
+  flash(v);
   if(preview){show(fake());return}
-  let t=null;try{const tk=await token();const r=await fetch(VOTE_API+'/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({case:id,v,token:tk})});if(r.ok)t=await r.json()}catch(e){}
+  let t=null;try{const tk=await token();const r=await fetch(VOTE_API+'/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({case:id,v,token:tk})});if(r.ok){t=await r.json();try{localStorage.setItem(KEY,v)}catch(e){}}}catch(e){}
   show(t||await tally())}
  function token(){return new Promise((res,rej)=>{const go=()=>{const el=box.querySelector('.ts')||box.appendChild(Object.assign(document.createElement('div'),{className:'ts'}));
    turnstile.render(el,{sitekey:SITEKEY,appearance:'interaction-only',callback:res,'error-callback':rej,'timeout-callback':rej})};
