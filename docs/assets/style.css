@@ -227,3 +227,45 @@ a.lr,a.rr{text-decoration:none;color:inherit}a.lr:hover span:first-child{color:#
 footer{margin-top:24px}
 button.lk{background:none;color:inherit;cursor:pointer;font-family:var(--label)}.file button.lk{color:#1d1510}.file button.lk.r{color:#fff;background:var(--red)}
 @media (max-width:820px){.long .wrap{grid-template-columns:1fr}}
+/* fan vote */
+.vote{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.vote .bl{font:400 16px/1 var(--label);letter-spacing:2px;color:var(--muted)}
+.vote h3{font:400 30px/1 var(--display);text-transform:uppercase;margin:6px 0 12px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb{font:400 22px/1 var(--label);letter-spacing:1px;padding:14px 10px 12px;border-radius:10px;cursor:pointer;border:2px solid;background:transparent;color:var(--ink)}
+.vb.yes{border-color:var(--red)}.vb.no{border-color:#6a5d50}
+.vb.yes:hover{background:rgba(200,16,46,.15)}.vb.no:hover{background:rgba(255,255,255,.05)}
+.vb:disabled{cursor:default;opacity:.35}.vb.picked{opacity:1}.vb.yes.picked{background:var(--red);color:#fff}.vb.no.picked{background:#6a5d50;color:#fff}
+.vcard{display:flex;gap:14px;align-items:center;margin-top:14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+.cardshape{width:46px;height:64px;border-radius:5px;transform:rotate(-8deg);box-shadow:0 6px 14px rgba(0,0,0,.5);flex:none}
+.vcard.yellow .cardshape{background:#f5c518}.vcard.red .cardshape{background:#e01b2f}
+.vcard b{display:block;font:400 26px/1 var(--display);text-transform:uppercase}.vcard span{color:var(--muted);font-size:14px}
+.vres{margin-top:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three div{background:#14110f;border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px}
+.three span{display:block;font:400 14px/1 var(--label);letter-spacing:1.5px;color:var(--muted)}
+.three b{display:block;font:400 20px/1.1 var(--label);letter-spacing:.6px;margin-top:5px;font-weight:400}
+.three i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
+.three .fans{color:#f0cf6e}.three .rec{color:#ff6b7d}
+.vafter{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vnote{font-size:12px;color:var(--muted);margin:12px 0 0}.vnote a{color:var(--muted)}
+/* have your say */
+.say{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:12px;margin:14px 0}
+.say .bl{font:400 16px/1 var(--label);letter-spacing:2px;color:var(--muted)}.say p{margin:0}
+.say label{display:grid;gap:5px;font:400 17px/1 var(--label);letter-spacing:1px;color:#e8dfcf}
+.say input,.say textarea,.say select{font:15px/1.4 var(--body);background:#14110f;color:var(--ink);border:1px solid #4a3d31;border-radius:8px;padding:10px 12px;letter-spacing:0}
+.say button{justify-self:start;cursor:pointer}.say .sent{color:#47d27f}
+/* colour rule: green base = the fans' say (vote + have your say) */
+.vote,.say{background:linear-gradient(160deg,#0f2a1c,#0b1f15);border:1.5px solid var(--green);box-shadow:0 0 0 1px rgba(31,157,85,.15),0 10px 24px rgba(0,0,0,.35)}
+.vote .bl,.say .bl{color:#5fd394}
+.vote .three div,.say input,.say textarea,.say select{background:#0a1610;border-color:#22533a}
+.three div:nth-child(1){border-top:3px solid var(--green)}.three div:nth-child(2){border-top:3px solid var(--kmi)}.three div:nth-child(3){border-top:3px solid var(--red)}
+.vote .vnote,.vote .vnote a{color:#8fb9a1}
+.say .row3{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px}.say .row2{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.say .grp{display:grid;gap:12px}.say .grp[hidden]{display:none}
+.say .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.say .sbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.say .need{font-size:13px;color:#8fb9a1}
+.say button:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:600px){.say .row3{grid-template-columns:1fr 1fr}.say .row3 label:first-child{grid-column:1/-1}}
+.say input,.say select,.say textarea{width:100%;box-sizing:border-box;min-width:0}
+.vote .ts{margin-top:10px}

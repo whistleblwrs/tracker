@@ -126,3 +126,52 @@ openTab(document.body.dataset.tab||'board');
  w.addEventListener('click',()=>e.classList.add('on'));e.addEventListener('click',()=>e.classList.remove('on'))})();
 // External links open in a new tab
 document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host!==location.host){a.target='_blank';a.rel='noopener'}});
+// Fan verdict vote (case pages). VOTE_API is set once the Cloudflare counter is live; until then ?preview=1 shows example numbers.
+(()=>{const box=document.querySelector('.vote');if(!box)return;
+ const VOTE_API='https://wb-votes.whistleblwrs247.workers.dev',SITEKEY='0x4AAAAAAGmIHJPaXJFDMKkL',id=box.dataset.case,preview=new URLSearchParams(location.search).has('preview');
+ const KEY='wb-vote-'+id,MIN=25;
+ const LINES={yes:{c:'yellow',t:'Booked for agreeing with us.',s:"Careful. One more and you're one of us."},no:{c:'red',t:'Straight red.',s:'Off you go. Make your case in the comments.'}};
+ const card=box.querySelector('.vcard'),res=box.querySelector('.vres'),btns=box.querySelector('.vbtns');
+ const fake=()=>{const n=parseInt(id)||7;return{yes:120+n*9,no:30+(n*7)%40}};
+ async function tally(){if(preview)return fake();try{return await (await fetch(VOTE_API+'/votes?case='+id)).json()}catch(e){return null}}
+ function show(t){const n=t?t.yes+t.no:0;
+  box.querySelector('.fans').textContent=!t?'–':n<MIN?'Not enough votes yet':Math.round(t.yes/n*100)+'% VAR error';
+  box.querySelector('.fansn').textContent=t&&n>=MIN?n+' votes':'';res.hidden=false}
+ function flash(v){const L=LINES[v];card.className='vcard '+L.c;card.innerHTML='<div class="cardshape"></div><div><b>'+L.t+'</b><span>'+L.s+'</span></div>';card.hidden=false}
+ async function vote(v){btns.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('picked',b.dataset.v===v)});
+  flash(v);try{localStorage.setItem(KEY,v)}catch(e){}
+  if(preview){show(fake());return}
+  let t=null;try{const tk=await token();const r=await fetch(VOTE_API+'/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({case:id,v,token:tk})});if(r.ok)t=await r.json()}catch(e){}
+  show(t||await tally())}
+ function token(){return new Promise((res,rej)=>{const go=()=>{const el=box.querySelector('.ts')||box.appendChild(Object.assign(document.createElement('div'),{className:'ts'}));
+   turnstile.render(el,{sitekey:SITEKEY,appearance:'interaction-only',callback:res,'error-callback':rej,'timeout-callback':rej})};
+   if(window.turnstile)return go();const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=go;sc.onerror=rej;document.head.appendChild(sc);setTimeout(()=>rej('slow'),15000)})}
+ btns.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>vote(b.dataset.v)));
+ let prev=null;try{prev=localStorage.getItem(KEY)}catch(e){}
+ if(prev){btns.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('picked',b.dataset.v===prev)});tally().then(show)}})();
+// Have your say form (How we log page). SAY_API set once live.
+(()=>{const f=document.getElementById('say');if(!f)return;
+ const kind=f.querySelector('#kind'),btn=f.querySelector('button[type=submit]'),need=f.querySelector('.need'),grps=[...f.querySelectorAll('.grp')];
+ const LBL={gw:'gameweek',home:'home team',away:'away team',minute:'minute',what:'what happened',why:'why',case:'which case',why2:'why',msg:'message'};
+ const active=()=>grps.find(g=>g.dataset.k===kind.value);
+ function sync(){grps.forEach(g=>{const on=g.dataset.k===kind.value;g.hidden=!on;g.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=!on)});check()}
+ function check(){const g=active(),miss=[];g.querySelectorAll('[required]').forEach(x=>{if(!x.value.trim()||!x.checkValidity())miss.push(LBL[x.name]||x.name)});
+  const h=f.home,a=f.away;let same=kind.value==='missed'&&h.value&&h.value===a.value;
+  const clip=f.clip;if(kind.value==='missed'&&clip.value&&!clip.checkValidity())miss.push('a full clip link');
+  btn.disabled=miss.length>0||same;need.textContent=same?'Home and away can\'t be the same club.':miss.length?'Still needed: '+miss.join(', '):''}
+ f.addEventListener('input',check);f.addEventListener('change',check);kind.addEventListener('change',sync);
+ f.minute.addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9+]/g,'').slice(0,5)});
+ sync();
+ f.addEventListener('submit',async e=>{e.preventDefault();check();if(btn.disabled)return;
+  const d=Object.fromEntries(new FormData(f));if(d.botcheck)return;
+  const K={missed:'Missed VAR error',wrong:'Case challenge',other:'Message'}[kind.value];
+  const body={access_key:'815f2319-64a1-494b-b1e4-c86679ea044b',from_name:'WhistleBlwrs tracker',botcheck:'',
+   subject:K+(kind.value==='missed'?` · GW${d.gw} ${d.home} v ${d.away} ${d.minute}'`:kind.value==='wrong'?` · Case ${d.case}`:''),
+   type:K,handle:d.who||'(none)',page:location.href};
+  if(kind.value==='missed')Object.assign(body,{gameweek:'GW'+d.gw,match:d.home+' v '+d.away,minute:d.minute,what_happened:d.what,why:d.why,clip:d.clip||'(none)'});
+  if(kind.value==='wrong')Object.assign(body,{case:f.case.options[f.case.selectedIndex].text,why:d.why2});
+  if(kind.value==='other')body.message=d.msg;
+  btn.disabled=true;btn.textContent='Sending…';let ok=false;
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(body)});ok=(await r.json()).success}catch(x){}
+  if(!ok){btn.disabled=false;btn.textContent='Send';need.textContent='That didn\'t send. Try again in a minute.';return}
+  f.querySelectorAll('input,textarea,select,button').forEach(x=>x.disabled=true);btn.textContent='Sent';need.textContent='';f.querySelector('.sent').hidden=false})})();

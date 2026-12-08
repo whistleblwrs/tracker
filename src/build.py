@@ -138,6 +138,16 @@ for k, c in enumerate(C):
 <span class="cap">Watch case {c['id']}</span></div>'''
     if c['official']: side += f'<div class="box off"><div class="bl">THE OFFICIAL LINE</div>{quotes(c["official"])}</div>'
     if c['pundit']: side += f'<div class="box pun"><div class="bl">WHAT THEY SAID</div>{quotes(c["pundit"])}</div>'
+    argue = c['short_url'] or c['review_url']
+    side += f'''<section class="vote" data-case="{c['id']}"><div class="bl">YOUR VERDICT</div>
+<h3>Was this a VAR error?</h3>
+<div class="vbtns"><button type="button" class="vb yes" data-v="yes">VAR error</button><button type="button" class="vb no" data-v="no">Not an error</button></div>
+<div class="vcard" hidden></div>
+<div class="vres" hidden><div class="three"><div><span>FANS</span><b class="fans">–</b><i class="fansn"></i></div>
+<div><span>THE PANEL</span><b class="pan">{E(c['plain'].split('.')[0])}</b></div><div><span>THE RECORD</span><b class="rec">VAR error</b></div></div>
+<div class="vafter"><a class="lk r" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe for every case</a>
+<a class="lk" href="{argue}" target="_blank" rel="noopener">Argue it out on YouTube</a></div></div>
+<p class="vnote">One vote per person. Bot-checked. <a href="/how-we-log/#fan-votes">How fan votes work</a></p></section>'''
     side += f'<button class="lk share" type="button">Share this case</button>'
     side += f'<div class="follow"><b>Every case, as it happens.</b><a class="lk r" href="{YT}" target="_blank" rel="noopener">Follow on YouTube</a></div>'
     date = (c['date'] + ' · ') if c['date'] else ''
@@ -155,6 +165,28 @@ for k, c in enumerate(C):
     old = S/'case'/c['id']; old.mkdir(parents=True, exist_ok=True); (old/'index.html').write_text(redirect(c['url']))
 
 # ---------- method
+
+def sayform():
+    clubs=sorted(D['clubs']); o=lambda xs:''.join(f'<option>{E(x)}</option>' for x in xs)
+    gws=''.join(f'<option value="{g}">GW{g}</option>' for g in range(ST['reviewing'],0,-1))
+    cases=''.join(f'<option value="{c["id"]}">{c["id"]} · {E(c["home"])} v {E(c["away"])} · {E(c["short"])}</option>' for c in C)
+    what=o(['Penalty','Handball','Offside','Red card','Goal','Other'])
+    return f'''<div class="bl">HAVE YOUR SAY</div><p>Think we got one wrong, or missed one? Tell us. Every message is read before anything changes on the site. Messages come to WhistleBlwrs by email and are never published.</p>
+<label>What's it about?<select name="kind" id="kind"><option value="missed">You missed a VAR error</option><option value="wrong">You got a case wrong</option><option value="other">Something else</option></select></label>
+<div class="grp" data-k="missed"><div class="row3"><label>Gameweek<select name="gw" required><option value="">Pick</option>{gws}</select></label>
+<label>Home team<select name="home" required><option value="">Pick</option>{o(clubs)}</select></label>
+<label>Away team<select name="away" required><option value="">Pick</option>{o(clubs)}</select></label></div>
+<div class="row2"><label>Minute<input name="minute" required maxlength="5" inputmode="numeric" placeholder="63 or 90+4" pattern="[0-9]{{1,3}}(\\+[0-9]{{1,2}})?"></label>
+<label>What happened<select name="what" required><option value="">Pick</option>{what}</select></label></div>
+<label>Why it's a VAR error<textarea name="why" rows="3" required minlength="10" placeholder="What did VAR miss or get wrong?"></textarea></label>
+<label>Clip link (optional)<input name="clip" type="url" placeholder="YouTube, X or TikTok link"></label></div>
+<div class="grp" data-k="wrong" hidden><label>Which case<select name="case" required><option value="">Pick a case</option>{cases}</select></label>
+<label>Why<textarea name="why2" rows="3" required minlength="10" placeholder="What should we look at again, and why?"></textarea></label></div>
+<div class="grp" data-k="other" hidden><label>Your message<textarea name="msg" rows="4" required minlength="5"></textarea></label></div>
+<label>Your handle (optional)<input name="who" placeholder="@yourname"></label>
+<input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="sbar"><button class="lk r" type="submit" disabled>Send</button><span class="need"></span></div><p class="sent" hidden>Got it, thanks. Every message is read.</p>'''
+
 m = head('How we log VAR errors | VAR Error Tracker', 'What counts as a VAR error, and the three sources every case is checked against.', '/how-we-log/', '/assets/og/home.jpg')
 m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"><span class="pl">PREMIER LEAGUE <em>26/27</em></span> HOW WE LOG</div>
 <h1 style="font-size:clamp(36px,5vw,60px)">What counts as<br><span>a VAR error</span></h1>
@@ -166,7 +198,9 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 <h2>Who's on the panel</h2><p>Five people vote on every incident.</p>
 <div class="panel5"><span class="pl">PREMIER LEAGUE</span><span class="pr">PRO REF</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span></div>
 <p>Votes read correct : incorrect. 0:5 means all five called it wrong.</p>
-<h2 id="corrections">Corrections</h2><p>Think we got one wrong? Tell us on socials. Every change goes here with the date.</p>
+<h2 id="fan-votes">How fan votes work</h2><p>Every case page asks you one question: was this a VAR error? You can vote once per case. Each vote is bot-checked, and sudden bursts of votes are ignored. We store only the case, the vote and the time, plus a scrambled code to stop repeat votes. No names, no emails, no cookies. Fan results show once a case has 25 votes. It's the fans' verdict, shown next to the panel's, never an official number.</p>
+<h2 id="corrections">Corrections</h2><p>Every change goes here with the date.</p>
+<form class="say" id="say" novalidate>''' + sayform() + f'''</form>
 <ul class="src"><li><b>8 Dec</b> Case 022: panel vote added (backed the ref 5:0, VAR 5:0, Round 11).</li>
 <li><b>3 Dec</b> Case 016: marked as could have changed a result (penalty decision, Ipswich drew).</li>
 <li><b>24 Nov</b> Case 022: red card rescinded by the FA.</li>
