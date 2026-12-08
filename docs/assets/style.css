@@ -269,3 +269,4 @@ button.lk{background:none;color:inherit;cursor:pointer;font-family:var(--label)}
 @media (max-width:600px){.say .row3{grid-template-columns:1fr 1fr}.say .row3 label:first-child{grid-column:1/-1}}
 .say input,.say select,.say textarea{width:100%;box-sizing:border-box;min-width:0}
 .vote .ts{margin-top:10px}
+.pfan{font-size:13px;color:#5fd394}.pfan b{color:#5fd394}

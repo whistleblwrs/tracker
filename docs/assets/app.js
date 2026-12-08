@@ -39,12 +39,14 @@ for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className=
 const ytid=u=>u?(u.includes('/shorts/')?u.split('/shorts/')[1]:u.split('youtu.be/')[1].split('?')[0]):null;
 const thumb=c=>c.short_url?'https://i.ytimg.com/vi/'+ytid(c.short_url)+'/hqdefault.jpg':'/assets/og/case-'+c.id+'.jpg';
 const P=$('#pop');let ht=null;
+let FANS={};fetch('https://wb-votes.whistleblwrs247.workers.dev/export').then(r=>r.json()).then(d=>FANS=d.cases||{}).catch(()=>{});
+function fanLine(id){const t=FANS[id];if(!t)return'';const n=t.yes+t.no;return n<25?'':'<div class="pfan"><b>Fans:</b> '+Math.round(t.yes/n*100)+'% VAR error · '+n+' votes</div>'}
 function pop(c,b){if(matchMedia('(hover:none)').matches)return;clearTimeout(ht);
  document.querySelectorAll('.card.sel,.card.link').forEach(x=>x.classList.remove('sel','link'));b.classList.add('sel');
  if(c.linked&&cards[c.linked])cards[c.linked].classList.add('link');
  P.innerHTML='<div class="pth" style="background-image:url('+thumb(c)+'),url(/assets/og/case-'+c.id+'.jpg)"><span class="pplay">▶</span></div>'+
  '<div class="pbody"><div class="pno">'+c.id+' <span>GW'+c.gw+' · '+c.minute+'</span></div><div class="pfx">'+c.home+' '+c.score+' '+c.away+'</div>'+
- '<div class="pw">'+c.short+' · VAR '+c.var+'</div><div class="ppan"><b>Panel:</b> '+c.plain+'</div>'+
+ '<div class="pw">'+c.short+' · VAR '+c.var+'</div><div class="ppan"><b>Panel:</b> '+c.plain+'</div>'+fanLine(c.id)+
  (c.linked?'<div class="plink">Linked: case '+c.linked+'</div>':'')+'<a class="go" href="'+c.url+'">Open case file →</a></div>';
  P.hidden=false;const r=b.getBoundingClientRect(),pw=P.offsetWidth,ph=P.offsetHeight;
  let x=r.right+12+scrollX;if(r.right+12+pw>innerWidth-8)x=r.left-12-pw+scrollX;
