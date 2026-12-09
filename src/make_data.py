@@ -32,7 +32,7 @@ R = [
  ('020', 10, 'Sun 8 Nov', 'Crystal Palace', 1, 3, 'Liverpool', "90+3'", 'Pen given', 'Wrong pen given', 'Tony Harrington', 'Michael Salisbury', '', 'Crystal Palace', 'Liverpool', 0, 'Ref wrong 0:5 · VAR backed 5:0', 'excused', 'pen'),
  ('021', 10, 'Fri 6 Nov', 'Everton', 3, 1, 'Coventry', "38'", 'No pen', 'Hair pull missed', 'Stuart Attwell', 'Tim Wood', 'Gary Beswick', 'Everton', 'Coventry', 0, 'VAR error 0:5', 'agrees', 'hold'),
  ('022',11,'Sun 22 Nov','Liverpool',4,0,'Man United',"8'",'Red given (DOGSO)','Wrong red','Sam Barrott','John Brooks','Paul Howard','Liverpool','Man United',0,'Backed ref 5:0 · VAR 5:0 (R11) · red rescinded by FA 24 Nov','overturned','red'),
- ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'Pending (R12)','pending','handball'),
+ ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'VAR error 0:5','agrees','handball'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -69,7 +69,7 @@ PLAIN = {
  '020':"All 5 said the penalty was wrong. All 5 said VAR was right to stay out.",
  '021':"All 5 said VAR should have stepped in.",
  '022':"All 5 backed the red, and all 5 backed VAR. The FA rescinded the red on 24 Nov.",
- '023':"Pending. The panel's Round 12 verdict isn't out yet.",
+ '023':"All 5 said it was a penalty. All 5 said VAR should have stepped in.",
 }
 OFFICIAL = {
  '022': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'certainly not clearly wrong.'},
@@ -89,7 +89,7 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=13, reviewing=14, under_review=None, panel_watch='R12 due · 023', updated='8 Dec 2026',
+status = dict(logged_to=13, reviewing=14, under_review=None, panel_watch='R12 in · 023 confirmed', updated='9 Dec 2026',
               next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))
 print(len(cases), 'cases;', sum(1 for c in cases if c['verdict']), 'with verdicts')
