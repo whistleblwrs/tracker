@@ -24,6 +24,24 @@ vt = {}
 for c in C:
     v = vt.setdefault(c['var'], [0, 0]); v[0] += 1; v[1] += c['rc']
 LEADER = sorted(vt.items(), key=lambda x: (-x[1][0], -x[1][1], x[0]))[0][0]
+CLUBURL = lambda n: f"{TR}{slugify(n)}/"           # club pages (AL 9 Dec)
+VARURL = lambda n: f"{TR}var/{slugify(n)}/"         # per-VAR pages (AL 9 Dec)
+GWURL = lambda g: f"{TR}gw/{g}/"                    # gameweek pages
+LAST = json.loads((ROOT/'data/last_season.json').read_text())   # 25/26 log, one number only (AL 9 Dec)
+LAST_N = LAST['cum'][ST['logged_to'] - 1]
+OCOUNT = {k: sum(c['outcome'] == k for c in C) for k in ['agrees', 'excused', 'overturned', 'other', 'nooffence', 'notlisted', 'pending']}
+def strip_stats():
+    """their count vs ours + last season, same point"""
+    dis = OCOUNT['overturned'] + OCOUNT['other'] + OCOUNT['nooffence']
+    items = [(OCOUNT['agrees'], "of ours the PL's panel agrees with", TR + '?panel=agrees', 'kmi'),
+             (OCOUNT['excused'], 'ref wrong, VAR excused', TR + 'wrong-then-excused/', 'red'), (dis, 'panel disagrees', TR + '?panel=disagrees', 'grey'),
+             (OCOUNT['notlisted'], 'not even listed', TR + '?panel=notlisted', 'grey')]
+    if OCOUNT['pending']: items.append((OCOUNT['pending'], 'panel pending', TR + '?panel=pending', 'gold'))
+    s = ''.join(f'<a class="st {cl}" href="{h}"><b>{n}</b><span>{E(t)}</span></a>' for n, t, h, cl in items)
+    s += '<span class="st fvp" id="fvp" hidden></span>'
+    last = (f'<div class="lastsz"><span class="k">LAST SEASON, SAME POINT</span><b>{LAST_N}</b><span>VAR errors in our 25/26 log by GW{ST["logged_to"]}. '
+            f'This season: <b class="now">{len(C)}</b>.</span><a class="lk gold" href="{YT}" target="_blank" rel="noopener">All {LAST["total"]} from 25/26 · VAR: The Movie, coming soon</a></div>')
+    return f'<section class="stats"><div class="strip">{s}</div>{last}</section>'
 
 def head(title, desc, path, og):
     return f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
@@ -65,13 +83,14 @@ chips = ''.join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="
 excused = sum(c['outcome'] == 'excused' for c in C); agrees = sum(c['outcome'] == 'agrees' for c in C)
 def tracker(tab, sub, title, desc):
   tablinks = ''.join(f'<a href="{TR}{s}" data-t="{k}" role="tab" aria-selected="{str(k == tab).lower()}"' + (' title="The panel said the ref was wrong. Then excused the VAR error."' if k == 'wte' else '') + f'>{E(nm)}</a>' for k, s, nm, _, _ in TABS)
-  idx = head(title, desc.format(n=len(C)), TR + sub, '/assets/og/home.jpg').replace('<body>', f'<body data-tab="{tab}">')
+  idx = head(title, desc.format(n=len(C)), TR + sub, '/assets/og/league.jpg' if tab == 'league' else '/assets/og/home.jpg').replace('<body>', f'<body data-tab="{tab}">')
   idx += top('tracker') + f'''<main class="wrap">
 <section class="hero"><div><div class="kick"><span class="pl">PREMIER LEAGUE <em>26/27</em></span> VAR ERROR TRACKER</div>
 <h1>Every VAR error.<br><span>Logged as it happens.</span></h1>
 <p class="lede">{len(C)} so far. Each one with the footage, the law and what the Premier League's own panel said. You judge.</p>
 <div class="btns"><a class="btn p" href="/var-error-tracker/#cork">See the board</a><a class="btn" href="/how-we-log/">How we log</a></div></div>
 <div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{ST['logged_to']}</div></div></section>
+{strip_stats()}
 <div class="tabs" role="tablist">{tablinks}</div>
 <section class="tab" id="board"><div class="filters"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button>{chips}
 <select id="club" aria-label="Filter by club"><option value="all">All clubs</option></select>
@@ -79,7 +98,7 @@ def tracker(tab, sub, title, desc):
 <select id="panel" aria-label="Filter by panel ruling"><option value="all">Any panel ruling</option></select>
 <button class="chip" type="button" id="rc" aria-pressed="false">&#9888; Could change result</button><button class="chip ghost" type="button" id="reset">Reset</button>
 <span class="flt-note" id="fnote"></span></div>
-<div class="howto"><div class="card demo" aria-hidden="true"><span class="pin"></span><span class="no">023</span><span class="fx">ARS 2–2 MCI</span><span class="vr">VAR · England</span><span class="bd gold">Panel: pending</span></div>
+<div class="howto"><div class="card demo" aria-hidden="true"><span class="pin"></span><span class="no">{C[-1]['id']}</span><span class="fx">{C[-1]['hc']} {C[-1]['score']} {C[-1]['ac']}</span><span class="vr">VAR · {E(C[-1]['var'].split()[-1])}</span><span class="bd {C[-1]['badge_c']}">{E(C[-1]['badge'])}</span></div>
 <ol><li><b>Case number</b> in the order we logged them</li><li><b>The match</b> and final score</li><li><b>The VAR</b> on the day</li><li><b>What the Premier League's panel said</b> (colour key below the board)</li></ol>
 <p>Hover over a card for a preview. Click it for the full case: footage, the law, the panel's vote and our verdict.</p></div>
 <div class="scroller"><div class="cork" id="cork"><div class="lawtag">IFAB LAW 12</div><div class="cols" id="cols"></div>
@@ -89,7 +108,7 @@ def tracker(tab, sub, title, desc):
 <div class="pop" id="pop" role="tooltip" hidden></div></section>
 <section class="tab" id="league"><div class="two"><div><h2 class="h2">Who VAR has <span>helped</span>. And hurt.</h2>
 <p class="sub2">+1 for every VAR error in a club's favour, −1 for every one against.</p><div class="lg" id="lgx"></div></div>
-<aside class="prev" id="lgprev"><p class="prevhint">Hover over a club to see its cases.<br>Click to see them on the board.</p></aside></div></section>
+<aside class="prev" id="lgprev"><p class="prevhint">Hover over a club to see its cases.<br>Click a club to open its club file.</p></aside></div></section>
 <section class="tab" id="race"><div class="two"><div><h2 class="h2">Race to the <span>VAR d'Or</span></h2>
 <p class="sub2">VAR errors as the VAR on the day. Tie-break: errors that could have changed a result.</p><div class="race" id="racex"></div></div>
 <aside class="prev" id="raceprev"><div class="prevdef" style="text-align:center"><img src="/assets/img/trophy.webp" alt="The VAR d'Or trophy" style="max-height:380px;filter:drop-shadow(0 10px 30px rgba(212,167,44,.25))"><p class="prevhint">Hover over a VAR to see their cases.</p></div></aside></div></section>
@@ -125,7 +144,8 @@ for k, c in enumerate(C):
     d = f"GW{c['gw']} · {c['minute']} · On the day: {c['on_day']}. VAR: {c['var']}. Panel: {c['panel']}."
     facts = [('On the day', c['on_day']), ('What went wrong', c['short']), ('VAR', c['var']), ('Referee', c['ref'] or '—'),
              ('The panel said', c['plain']), ('Trend', c['trend_name']), ('Could have changed the result', 'Yes' if c['rc'] else 'No')]
-    fh = ''.join(f'<div><span>{E(k)}</span><b>{E(v)}</b></div>' for k, v in facts)
+    fh = ''.join(f'<div><span>{E(k)}</span><b>' + (f'<a class="ul" href="{VARURL(v)}">{E(v)}</a>' if k == 'VAR' else E(v)) + '</b></div>' for k, v in facts)
+    clubl = lambda n: f'<a class="ul club" href="{CLUBURL(n)}">{E(n)}</a>'
     lk = ''
     if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
     if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{LONG["id"]}" data-start="{c["review_url"].split("t=")[1]}">▶ In the 10-Week Review · {c["review_ts"]}</button>'
@@ -152,10 +172,10 @@ for k, c in enumerate(C):
     side += f'<div class="follow"><b>Every case, as it happens.</b><a class="lk r" href="{YT}" target="_blank" rel="noopener">Follow on YouTube</a></div>'
     date = (c['date'] + ' · ') if c['date'] else ''
     p = head(t, d, c['url'], f"/assets/og/case-{c['id']}.jpg") + top('tracker') + f'''<main class="wrap">
-<div class="crumb"><a href="/var-error-tracker/">← The board</a> · GW{c['gw']}</div>
+<div class="crumb"><a href="/var-error-tracker/">← The board</a> · <a href="{GWURL(c['gw'])}">GW{c['gw']}</a></div>
 <div class="casegrid"><article class="file"><div class="stamp {c['badge_c']}">{STAMP[c['outcome']]}</div>
 <div class="tag">CASE FILE · GW{c['gw']}</div><div class="cn">{c['id']}</div>
-<div class="fxl">{E(c['home'])} {c['score']} {E(c['away'])}</div><div class="meta">{date}{c['minute']}</div>
+<div class="fxl">{clubl(c['home'])} {c['score']} {clubl(c['away'])}<span class="cliptip" hidden>Tap a club to see every VAR error for and against them</span></div><div class="meta">{date}{c['minute']}</div>
 <div class="facts">{fh}</div>
 <div class="verdict"><div class="vl">THE RECORD</div><p>{E(c['verdict'])}</p></div>
 <div class="links" style="margin-top:16px">{lk}</div></article>
@@ -199,6 +219,12 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 <div class="panel5"><span class="pl">PREMIER LEAGUE</span><span class="pr">PRO REF</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span></div>
 <p>Votes read correct : incorrect. 0:5 means all five called it wrong.</p>
 <h2 id="fan-votes">How fan votes work</h2><p>Every case page asks you one question: was this a VAR error? You can vote once per case. Each vote is bot-checked, and sudden bursts of votes are ignored. We store only the case, the vote and the time, plus a scrambled code to stop repeat votes. No names, no emails, no cookies. Fan results show once a case has 25 votes. It's the fans' verdict, shown next to the panel's, never an official number.</p>
+<h2 id="data">Use our data</h2><p>Writing about VAR? Running a fan site? Use the log. Every case, the VAR on the day, who it helped and hurt, and the panel's vote, in one file.</p>
+<div class="links"><a class="lk r" href="/data/var-errors-2026-27.csv" download>Download the CSV ({len(C)} VAR errors)</a><a class="lk" href="/data/var-errors-2026-27.json" download>JSON</a></div>
+<p class="credit">Credit: <b>"Source: WhistleBlwrs VAR Error Tracker (whistleblwrs.com)"</b>, with a link back. Updated every time a case goes up.</p>
+<h2 id="embed">Put the table on your site</h2><p>The Justice League, live. It updates on your page every time a case goes up. Copy this:</p>
+<pre class="code" id="embedcode">&lt;iframe src="{SITE}/embed/justice-league/" title="Justice League 26/27 · WhistleBlwrs" width="100%" height="760" style="border:0;max-width:520px" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+<button class="lk copy" type="button" data-copy="embedcode">Copy the code</button> <a class="lk" href="/embed/justice-league/" target="_blank" rel="noopener">Preview</a>
 <h2 id="corrections">Corrections</h2><p>Every change goes here with the date.</p>
 <form class="say" id="say" novalidate>''' + sayform() + f'''</form>
 <ul class="src"><li><b>8 Dec</b> Case 022: panel vote added (backed the ref 5:0, VAR 5:0, Round 11).</li>
@@ -210,8 +236,12 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 (S/'method').mkdir(exist_ok=True); (S/'method'/'index.html').write_text(redirect('/how-we-log/'))
 print('built', len(C), 'case pages; leader', LEADER)
 
+# ---------- club pages, VAR pages, gameweek pages, data download, embed (AL 9 Dec)
+MORE_URLS = []
+exec(open(ROOT/'src/pages_more.py').read())
+
 # ---------- sitemap, robots, 404, domain
-urls = [TR + t[1] for t in TABS] + ['/how-we-log/'] + [c['url'] for c in C]
+urls = [TR + t[1] for t in TABS] + ['/how-we-log/'] + [c['url'] for c in C] + MORE_URLS
 (S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in urls) + '</urlset>\n')
 (S/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 (S/'CNAME').write_text('whistleblwrs.com\n'); (S/'.nojekyll').write_text('')

@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://whistleblwrs.com/var-error-tracker/justice-league/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="WhistleBlwrs">
 <meta property="og:title" content="Justice League 26/27 · Which clubs VAR has helped and hurt | WhistleBlwrs"><meta property="og:description" content="Every Premier League club ranked by the VAR errors in their favour and against them, 2026/27.">
-<meta property="og:url" content="https://whistleblwrs.com/var-error-tracker/justice-league/"><meta property="og:image" content="https://whistleblwrs.com/assets/og/home.jpg">
+<meta property="og:url" content="https://whistleblwrs.com/var-error-tracker/justice-league/"><meta property="og:image" content="https://whistleblwrs.com/assets/og/league.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@whistleblwrs_">
 <link rel="icon" href="/assets/img/favicon.png"><link rel="stylesheet" href="/assets/style.css">
 <script data-goatcounter="https://whistleblwrs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -17,6 +17,7 @@
 <p class="lede">24 so far. Each one with the footage, the law and what the Premier League's own panel said. You judge.</p>
 <div class="btns"><a class="btn p" href="/var-error-tracker/#cork">See the board</a><a class="btn" href="/how-we-log/">How we log</a></div></div>
 <div class="bigcount"><div class="n">24</div><div class="l">VAR ERRORS · GW1–13</div></div></section>
+<section class="stats"><div class="strip"><a class="st kmi" href="/var-error-tracker/?panel=agrees"><b>7</b><span>of ours the PL&#x27;s panel agrees with</span></a><a class="st red" href="/var-error-tracker/wrong-then-excused/"><b>6</b><span>ref wrong, VAR excused</span></a><a class="st grey" href="/var-error-tracker/?panel=disagrees"><b>9</b><span>panel disagrees</span></a><a class="st grey" href="/var-error-tracker/?panel=notlisted"><b>2</b><span>not even listed</span></a><span class="st fvp" id="fvp" hidden></span></div><div class="lastsz"><span class="k">LAST SEASON, SAME POINT</span><b>33</b><span>VAR errors in our 25/26 log by GW13. This season: <b class="now">24</b>.</span><a class="lk gold" href="https://www.youtube.com/@whistleblwrs" target="_blank" rel="noopener">All 95 from 25/26 · VAR: The Movie, coming soon</a></div></section>
 <div class="tabs" role="tablist"><a href="/var-error-tracker/" data-t="board" role="tab" aria-selected="false">The board</a><a href="/var-error-tracker/justice-league/" data-t="league" role="tab" aria-selected="true">Justice League</a><a href="/var-error-tracker/var-dor/" data-t="race" role="tab" aria-selected="false">Race to the VAR d&#x27;Or</a><a href="/var-error-tracker/wrong-then-excused/" data-t="wte" role="tab" aria-selected="false" title="The panel said the ref was wrong. Then excused the VAR error.">Wrong. Then excused.</a></div>
 <section class="tab" id="board"><div class="filters"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="goal" aria-pressed="false">Goal or no goal?</button><button class="chip" type="button" data-f="red" aria-pressed="false">Red or not?</button><button class="chip" type="button" data-f="hold" aria-pressed="false">Hold or no hold?</button><button class="chip" type="button" data-f="pen" aria-pressed="false">Pen or no pen?</button><button class="chip" type="button" data-f="handball" aria-pressed="false">Handball or not?</button>
 <select id="club" aria-label="Filter by club"><option value="all">All clubs</option></select>
@@ -24,7 +25,7 @@
 <select id="panel" aria-label="Filter by panel ruling"><option value="all">Any panel ruling</option></select>
 <button class="chip" type="button" id="rc" aria-pressed="false">&#9888; Could change result</button><button class="chip ghost" type="button" id="reset">Reset</button>
 <span class="flt-note" id="fnote"></span></div>
-<div class="howto"><div class="card demo" aria-hidden="true"><span class="pin"></span><span class="no">023</span><span class="fx">ARS 2–2 MCI</span><span class="vr">VAR · England</span><span class="bd gold">Panel: pending</span></div>
+<div class="howto"><div class="card demo" aria-hidden="true"><span class="pin"></span><span class="no">023</span><span class="fx">ARS 2–2 MCI</span><span class="vr">VAR · England</span><span class="bd kmi">Panel: VAR error</span></div>
 <ol><li><b>Case number</b> in the order we logged them</li><li><b>The match</b> and final score</li><li><b>The VAR</b> on the day</li><li><b>What the Premier League's panel said</b> (colour key below the board)</li></ol>
 <p>Hover over a card for a preview. Click it for the full case: footage, the law, the panel's vote and our verdict.</p></div>
 <div class="scroller"><div class="cork" id="cork"><div class="lawtag">IFAB LAW 12</div><div class="cols" id="cols"></div>
@@ -34,7 +35,7 @@
 <div class="pop" id="pop" role="tooltip" hidden></div></section>
 <section class="tab" id="league"><div class="two"><div><h2 class="h2">Who VAR has <span>helped</span>. And hurt.</h2>
 <p class="sub2">+1 for every VAR error in a club's favour, −1 for every one against.</p><div class="lg" id="lgx"></div></div>
-<aside class="prev" id="lgprev"><p class="prevhint">Hover over a club to see its cases.<br>Click to see them on the board.</p></aside></div></section>
+<aside class="prev" id="lgprev"><p class="prevhint">Hover over a club to see its cases.<br>Click a club to open its club file.</p></aside></div></section>
 <section class="tab" id="race"><div class="two"><div><h2 class="h2">Race to the <span>VAR d'Or</span></h2>
 <p class="sub2">VAR errors as the VAR on the day. Tie-break: errors that could have changed a result.</p><div class="race" id="racex"></div></div>
 <aside class="prev" id="raceprev"><div class="prevdef" style="text-align:center"><img src="/assets/img/trophy.webp" alt="The VAR d'Or trophy" style="max-height:380px;filter:drop-shadow(0 10px 30px rgba(212,167,44,.25))"><p class="prevhint">Hover over a VAR to see their cases.</p></div></aside></div></section>

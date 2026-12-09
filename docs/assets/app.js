@@ -23,7 +23,7 @@ addEventListener('popstate',()=>{const a=tabs.find(x=>location.pathname===x.getA
 const cols=$('#cols'), cards={};
 const maxGW=D.status.logged_to;cols.style.setProperty('--gws',maxGW);
 for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className='col';
- col.innerHTML='<div class="gwl">GW'+g+'</div>';const st=document.createElement('div');st.className='stack';
+ col.innerHTML='<a class="gwl" href="/var-error-tracker/gw/'+g+'/">GW'+g+'</a>';const st=document.createElement('div');st.className='stack';
  C.filter(c=>c.gw===g).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='card';
   b.style.transform='rotate('+((((parseInt(c.id)*37)%7)-3)*0.45)+'deg)';
   b.innerHTML='<span class="pin"></span>'+(c.id===latest?'<span class="new">NEW</span>':'')+
@@ -39,7 +39,10 @@ for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className=
 const ytid=u=>u?(u.includes('/shorts/')?u.split('/shorts/')[1]:u.split('youtu.be/')[1].split('?')[0]):null;
 const thumb=c=>c.short_url?'https://i.ytimg.com/vi/'+ytid(c.short_url)+'/hqdefault.jpg':'/assets/og/case-'+c.id+'.jpg';
 const P=$('#pop');let ht=null;
-let FANS={};fetch('https://wb-votes.whistleblwrs247.workers.dev/export').then(r=>r.json()).then(d=>FANS=d.cases||{}).catch(()=>{});
+let FANS={};fetch('https://wb-votes.whistleblwrs247.workers.dev/export').then(r=>r.json()).then(d=>{FANS=d.cases||{};fvp()}).catch(()=>{});
+// fans vs panel: cases with 25+ votes, fans' majority vs the panel (agrees = VAR error)
+function fvp(){const el=$('#fvp');if(!el)return;let n=0,same=0;C.forEach(c=>{const t=FANS[c.id];if(!t||t.yes+t.no<25||t.yes===t.no||c.outcome==='pending')return;n++;if((t.yes>t.no)===(c.outcome==='agrees'))same++});
+ if(!n)return;el.innerHTML='<b>'+same+'/'+n+'</b><span>fans agree with the panel</span>';el.title='Cases with 25+ fan votes';el.hidden=false}
 function fanLine(id){const t=FANS[id];if(!t)return'';const n=t.yes+t.no;return n<25?'':'<div class="pfan"><b>Fans:</b> '+Math.round(t.yes/n*100)+'% VAR error · '+n+' votes</div>'}
 function pop(c,b){if(matchMedia('(hover:none)').matches)return;clearTimeout(ht);
  document.querySelectorAll('.card.sel,.card.link').forEach(x=>x.classList.remove('sel','link'));b.classList.add('sel');
@@ -72,6 +75,7 @@ function apply(push){let n=0;const club=nameOf(clubs,F.club),vr=nameOf(vars,F.va
  let t=n+' of '+C.length+' VAR errors';
  if(club){const h=C.filter(c=>c.helped===club).length,u=C.filter(c=>c.hurt===club).length;t+=' · '+club+': helped '+h+', hurt '+u+' ('+(h-u>0?'+':'')+(h-u)+')'}
  $('#fnote').textContent=t;
+ if(club){const a=document.createElement('a');a.href='/var-error-tracker/'+slug(club)+'/';a.className='lk gold fclub';a.textContent=club+"'s club file →";$('#fnote').append(' ',a)}
  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===F.trend));$('#rc').setAttribute('aria-pressed',F.rc);
  $('#club').value=F.club;$('#var').value=F.var;$('#panel').value=F.panel;
  if(push){const q=new URLSearchParams();['trend','club','var','panel'].forEach(k=>{if(F[k]!=='all')q.set(k,F[k])});if(F.rc)q.set('rc','1');
@@ -100,20 +104,20 @@ function hoverRows(rows,target,render){let t=null;
 // ---------- Justice League
 const net={};clubs.forEach(k=>net[k]=0);C.forEach(c=>{net[c.helped]=(net[c.helped]||0)+1;net[c.hurt]=(net[c.hurt]||0)-1});
 const lg=Object.entries(net).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),mx=Math.max(...lg.map(x=>Math.abs(x[1])));
-$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/var-error-tracker/?club='+slug(k)+'"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
+$('#lgx').innerHTML=lg.map(([k,v])=>'<a class="lr" data-k="'+k+'" href="/var-error-tracker/'+slug(k)+'/"><span>'+k+'</span><span class="neg">'+(v<0?'<i style="width:'+(-v/mx*100)+'%"></i>':'')+
  '</span><span class="pos">'+(v>0?'<i style="width:'+(v/mx*100)+'%"></i>':'')+'</span><span class="v '+(v>0?'p':v<0?'n':'')+'">'+(v>0?'+':'')+v+'</span></a>').join('');
 hoverRows([...document.querySelectorAll('#lgx .lr')],$('#lgprev'),k=>{const f=C.filter(c=>c.helped===k),a=C.filter(c=>c.hurt===k),n=f.length-a.length;
  return '<div class="ph"><b>'+k+'</b> <span class="'+(n>0?'p':n<0?'n':'')+'">'+(n>0?'+':'')+n+'</span></div>'+
  '<div class="pcol"><div class="pl p">In their favour · '+f.length+'</div>'+(f.map(c=>mini(c,'for')).join('')||'<p class="prevhint">None</p>')+'</div>'+
  '<div class="pcol"><div class="pl n">Against them · '+a.length+'</div>'+(a.map(c=>mini(c,'against')).join('')||'<p class="prevhint">None</p>')+'</div>'+
- '<a class="go" href="/var-error-tracker/?club='+slug(k)+'">See on the board →</a>'});
+ '<a class="go" href="/var-error-tracker/'+slug(k)+'/">Open '+k+"'s club file →</a>"+'<a class="go" href="/var-error-tracker/?club='+slug(k)+'">See on the board →</a>'});
 // ---------- VAR d'Or race
 const vt={};C.forEach(c=>{vt[c.var]=vt[c.var]||{e:0,r:0};vt[c.var].e++;if(c.rc)vt[c.var].r++});
 const race=Object.entries(vt).sort((a,b)=>b[1].e-a[1].e||b[1].r-a[1].r||a[0].localeCompare(b[0]));
-$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" data-k="'+k+'" href="/var-error-tracker/?var='+slug(k)+'"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
+$('#racex').innerHTML=race.slice(0,8).map(([k,v],i)=>'<a class="rr'+(i===0?' lead':'')+'" data-k="'+k+'" href="/var-error-tracker/var/'+slug(k)+'/"><span class="pos">'+(i+1)+'</span><span>'+k+'</span><span class="r">'+v.r+' could change result</span><span class="e">'+v.e+'</span></a>').join('');
 hoverRows([...document.querySelectorAll('#racex .rr')],$('#raceprev'),k=>{const cs=C.filter(c=>c.var===k);
  return '<div class="ph"><b>'+k+'</b> <span>'+cs.length+' VAR error'+(cs.length>1?'s':'')+'</span></div><div class="pcol">'+cs.map(c=>mini(c,'b-'+c.badge_c)).join('')+'</div>'+
- '<a class="go" href="/var-error-tracker/?var='+slug(k)+'">See on the board →</a>'});
+ '<a class="go" href="/var-error-tracker/var/'+slug(k)+'/">Open '+k+"'s page →</a>"+'<a class="go" href="/var-error-tracker/?var='+slug(k)+'">See on the board →</a>'});
 // ---------- Wrong. Then excused.
 $('#wtex').innerHTML=C.filter(c=>c.outcome==='excused').map(c=>'<a class="wc" href="'+c.url+'"><div class="t"><b>'+c.id+'</b>'+c.home+' '+c.score+' '+c.away+'</div>'+
  '<div class="s">'+c.plain+'</div><div class="q">'+c.short+' · GW'+c.gw+' · VAR '+c.var+'</div></a>').join('');
@@ -177,3 +181,10 @@ document.querySelectorAll('a[href^="http"]').forEach(a=>{if(new URL(a.href).host
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(body)});ok=(await r.json()).success}catch(x){}
   if(!ok){btn.disabled=false;btn.textContent='Send';need.textContent='That didn\'t send. Try again in a minute.';return}
   f.querySelectorAll('input,textarea,select,button').forEach(x=>x.disabled=true);btn.textContent='Sent';need.textContent='';f.querySelector('.sent').hidden=false})})();
+// Club-link tip on case pages, shown once per visitor (AL 9 Dec)
+(()=>{const t=document.querySelector('.cliptip');if(!t)return;let seen=null;try{seen=localStorage.getItem('wb-cliptip')}catch(e){}
+ if(seen)return;t.hidden=false;try{localStorage.setItem('wb-cliptip','1')}catch(e){}
+ const off=()=>{t.hidden=true};setTimeout(off,7000);document.addEventListener('click',off,{once:true})})();
+// Copy buttons (embed code)
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.copy);if(!el)return;
+ try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied ✓'}catch(e){}}));
