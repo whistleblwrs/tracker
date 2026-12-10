@@ -33,6 +33,8 @@ R = [
  ('021', 10, 'Fri 6 Nov', 'Everton', 3, 1, 'Coventry', "38'", 'No pen', 'Hair pull missed', 'Stuart Attwell', 'Tim Wood', 'Gary Beswick', 'Everton', 'Coventry', 0, 'VAR error 0:5', 'agrees', 'hold'),
  ('022',11,'Sun 22 Nov','Liverpool',4,0,'Man United',"8'",'Red given (DOGSO)','Wrong red','Sam Barrott','John Brooks','Paul Howard','Liverpool','Man United',0,'Backed ref 5:0 · VAR 5:0 (R11) · red rescinded by FA 24 Nov','overturned','red'),
  ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'VAR error 0:5','agrees','handball'),
+ ('024',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"3'",'No pen','Trip missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','pen'),
+ ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','handball'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -41,7 +43,7 @@ OUTCOME = {  # badge on every card
  'agrees':('Panel: VAR error','kmi'), 'excused':('Ref wrong · VAR excused','red'),
  'overturned':('Panel backed it · FA overturned','red'), 'other':('Panel: 2nd yellow only','grey'),
  'nooffence':('Panel: no offence','grey'), 'notlisted':('Panel: not listed','grey'), 'pending':('Panel: pending','gold')}
-LINKED = {'007':'022','022':'007','014':'015','015':'014','016':'017','017':'016','018a':'018b','018b':'018a'}
+LINKED = {'007':'022','022':'007','014':'015','015':'014','016':'017','017':'016','018a':'018b','018b':'018a','024':'025','025':'024'}
 
 # Verdicts: AL's sign-off doc (draft until signed off). Only the cases used in the stills are filled here; build pulls the rest from the doc export.
 VERDICT = json.loads((ROOT/'data/verdicts.json').read_text()) if (ROOT/'data/verdicts.json').exists() else {}
@@ -70,6 +72,8 @@ PLAIN = {
  '021':"All 5 said VAR should have stepped in.",
  '022':"All 5 backed the red, and all 5 backed VAR. The FA rescinded the red on 24 Nov.",
  '023':"All 5 said it was a penalty. All 5 said VAR should have stepped in.",
+ '024':"Waiting on the panel (Key Match Incidents, Round 14).",
+ '025':"Waiting on the panel (Key Match Incidents, Round 14).",
 }
 OFFICIAL = {
  '022': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'certainly not clearly wrong.'},
@@ -89,7 +93,7 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=13, reviewing=14, under_review=None, panel_watch='R12 in · 023 confirmed', updated='9 Dec 2026',
+status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 next · 024 + 025 due in R14', updated='10 Dec 2026',
               next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))
 print(len(cases), 'cases;', sum(1 for c in cases if c['verdict']), 'with verdicts')
