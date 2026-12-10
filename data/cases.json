@@ -5,6 +5,11 @@
   "under_review": null,
   "panel_watch": "R13 next · 024 + 025 due in R14",
   "updated": "10 Dec 2026",
+  "new": [
+   "024",
+   "025"
+  ],
+  "new_since": 13,
   "next_gw": 15,
   "next_kickoff": "2026-12-12T15:00:00Z"
  },
@@ -67,6 +72,7 @@
    "plain": "4 of 5 said it should've been a penalty. 3 of 5 said VAR was right to stay out.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": null,
    "review_url": "https://youtu.be/gTDVruH6I_8?t=651",
    "review_ts": "10:51"
@@ -100,6 +106,7 @@
    "plain": "All 5 said VAR should have stepped in.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": null,
    "review_url": "https://youtu.be/gTDVruH6I_8?t=611",
    "review_ts": "10:11"
@@ -133,6 +140,7 @@
    "plain": "4 of 5 said the contact wasn't enough for a foul.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": null,
    "review_url": "https://youtu.be/gTDVruH6I_8?t=817",
    "review_ts": "13:37"
@@ -166,6 +174,7 @@
    "plain": "All 5 said the penalty was wrong. 3 of 5 said VAR was right to stay out.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/d1NVi-ItmAA",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=389",
    "review_ts": "6:29"
@@ -205,6 +214,7 @@
     }
    ],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/G7B-_O1Af2w",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=233",
    "review_ts": "3:53"
@@ -238,6 +248,7 @@
    "plain": "3 of 5 said it wasn't handball. 2 saw a deliberate arm movement.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/DjO5_CCR-Ls",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=582",
    "review_ts": "9:42"
@@ -277,6 +288,7 @@
      "quote": "Isidor, I'm fairly certain, is not getting on the end of that ball."
     }
    ],
+   "new": false,
    "short_url": "https://youtube.com/shorts/EHYkhbisWdc",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=763",
    "review_ts": "12:43"
@@ -310,6 +322,7 @@
    "plain": "All 5 called it fair, judging it only as a possible second yellow. Serious foul play was never assessed.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/v-2wgSe-B-Q",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=687",
    "review_ts": "11:27"
@@ -349,6 +362,7 @@
     }
    ],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/PmOR1rfNx4o",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=716",
    "review_ts": "11:56"
@@ -382,6 +396,7 @@
    "plain": "The panel didn't list it.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/WMFm6fL6y2k",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=422",
    "review_ts": "7:02"
@@ -415,6 +430,7 @@
    "plain": "The panel said no offence.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/qSsPfRRVXyE",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=250",
    "review_ts": "4:10"
@@ -448,6 +464,7 @@
    "plain": "3 of 5 said it should've been a penalty. 3 of 5 said VAR was right to stay out.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/svouLhGS9JI",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=633",
    "review_ts": "10:33"
@@ -481,6 +498,7 @@
    "plain": "3 of 5 said it should've been a red. All 5 said VAR was right to stay out.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/FfiD6PwO8Zo",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=324",
    "review_ts": "5:24"
@@ -514,6 +532,7 @@
    "plain": "4 of 5 said it was a penalty. 3 of 5 said VAR should have stepped in.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/0fe0csEI9sg",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=437",
    "review_ts": "7:17"
@@ -547,6 +566,7 @@
    "plain": "Never reviewed, and the panel didn't list it.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/Gag30nXvozc",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=345",
    "review_ts": "5:45"
@@ -580,6 +600,7 @@
    "plain": "4 of 5 said VAR should have stepped in.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/v1jrEnoaPlU",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=476",
    "review_ts": "7:56"
@@ -613,6 +634,7 @@
    "plain": "All 5 said VAR got it wrong.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/QqUS0qHTjKY",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=497",
    "review_ts": "8:17"
@@ -646,6 +668,7 @@
    "plain": "4 of 5 said it was a foul, but outside the box.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/1PH4YZmra5w",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=837",
    "review_ts": "13:57"
@@ -679,6 +702,7 @@
    "plain": "All 5 said the penalty was correct.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/1PH4YZmra5w",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=857",
    "review_ts": "14:17"
@@ -712,6 +736,7 @@
    "plain": "All 5 said the goal was correct (\"not impactful\").",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/V4pO_rCeG-8",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=284",
    "review_ts": "4:44"
@@ -745,6 +770,7 @@
    "plain": "All 5 said the penalty was wrong. All 5 said VAR was right to stay out.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/_XP45Tt7CoI",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=792",
    "review_ts": "13:12"
@@ -778,6 +804,7 @@
    "plain": "All 5 said VAR should have stepped in.",
    "official": [],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/dZaER9G2nRA",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=530",
    "review_ts": "8:50"
@@ -822,6 +849,7 @@
     }
    ],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/3XQV109Tvsk",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=1052",
    "review_ts": "17:32"
@@ -862,6 +890,7 @@
     }
    ],
    "pundit": [],
+   "new": false,
    "short_url": "https://youtube.com/shorts/HtQ1CzVyVZo",
    "review_url": "https://youtu.be/gTDVruH6I_8?t=1119",
    "review_ts": "18:39"
@@ -895,6 +924,7 @@
    "plain": "Waiting on the panel (Key Match Incidents, Round 14).",
    "official": [],
    "pundit": [],
+   "new": true,
    "short_url": "https://youtube.com/shorts/WYiTbuQEMp4",
    "review_url": null,
    "review_ts": null
@@ -928,6 +958,7 @@
    "plain": "Waiting on the panel (Key Match Incidents, Round 14).",
    "official": [],
    "pundit": [],
+   "new": true,
    "short_url": "https://youtube.com/shorts/WYiTbuQEMp4",
    "review_url": null,
    "review_ts": null

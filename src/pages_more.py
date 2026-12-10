@@ -6,7 +6,8 @@ def mini_card(c, side=''):
     """case card used on club / VAR / GW pages; every card goes to its case page"""
     col = {'for': 'var(--green)', 'ag': 'var(--red)'}.get(side, 'var(--gold)')
     rc = '<span class="rcx">COULD HAVE CHANGED THE RESULT</span>' if c['rc'] else ''
-    return (f'<a class="cc" href="{c["url"]}" style="border-left-color:{col}"><div class="ct">CASE {c["id"]} · GW{c["gw"]} · {c["minute"]}{rc}</div>'
+    new = '<span class="newx">NEW</span>' if c.get('new') else ''
+    return (f'<a class="cc" href="{c["url"]}" style="border-left-color:{col}"><div class="ct">{new}CASE {c["id"]} · GW{c["gw"]} · {c["minute"]}{rc}</div>'
             f'<div class="cf">{E(c["home"]).upper()} {c["score"]} {E(c["away"]).upper()}</div>'
             f'<div class="cs">{E(c["short"])} <span>· VAR {E(c["var"])}</span></div><div class="cb"><span class="bd {c["badge_c"]}">{E(c["badge"])}</span></div></a>')
 

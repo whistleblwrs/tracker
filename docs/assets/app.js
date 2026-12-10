@@ -26,7 +26,7 @@ for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className=
  col.innerHTML='<a class="gwl" href="/var-error-tracker/gw/'+g+'/">GW'+g+'</a>';const st=document.createElement('div');st.className='stack';
  C.filter(c=>c.gw===g).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='card';
   b.style.transform='rotate('+((((parseInt(c.id)*37)%7)-3)*0.45)+'deg)';
-  b.innerHTML='<span class="pin"></span>'+(c.id===latest?'<span class="new">NEW</span>':'')+
+  b.innerHTML='<span class="pin"></span>'+(c.new?'<span class="new">NEW</span>':'')+
    '<span class="no">'+c.id+'</span><span class="fx">'+c.hc+' '+c.score+' '+c.ac+'</span>'+
    '<span class="vr">VAR · '+sur(c.var)+'</span>'+(c.rc?'<span class="rc">⚠ Could change result</span>':'')+'<span class="bd '+c.badge_c+'">'+c.badge+'</span>';
   b.setAttribute('aria-label','Case '+c.id+', '+c.home+' '+c.score+' '+c.away+', '+c.short+', VAR '+c.var);

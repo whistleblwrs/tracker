@@ -314,3 +314,9 @@ body.embed{padding:14px;background:var(--room)}.embed .eh{display:flex;gap:12px;
 @media (max-width:760px){.stats{grid-template-columns:1fr}.lastsz{max-width:none}.ccols{grid-template-columns:1fr}.cboxes{grid-template-columns:1fr 1fr}.cnet{text-align:left}
  .st{min-width:calc(50% - 4px);flex:1}.embed .lr{grid-template-columns:120px 1fr 1fr 30px}.cliptip{white-space:normal;width:250px}}
 .st[hidden]{display:none}.strip{align-items:flex-start;align-content:flex-start}.stats{align-items:start}
+
+/* NEW batch markers (AL 10 Dec): clear when the next GW's cases go in */
+.live .just{color:#fff;text-decoration:none}.live .just .jl{color:var(--red)}.live .just:hover{text-decoration:underline}
+.bigcount .plus{display:inline-block;margin-top:10px;font:400 16px/1 var(--label);letter-spacing:1.5px;color:#fff;background:var(--red);border-radius:5px;padding:5px 8px 4px;text-decoration:none}
+.cc .newx{display:inline-block;margin-right:7px;font:400 11px/1 var(--label);letter-spacing:1px;background:var(--red);color:#fff;border-radius:3px;padding:3px 5px 2px;vertical-align:1px}
+.card .new{position:static;display:inline-block;margin:8px 0 -1px;font-size:11px;padding:3px 5px 2px}

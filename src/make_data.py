@@ -91,9 +91,11 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         on_day=od, short=short, ref=ref, var=var, avar=avar, helped=hp, hurt=ht, rc=bool(rc), panel=pt, outcome=oc,
         badge=OUTCOME[oc][0], badge_c=OUTCOME[oc][1], trend=tr, trend_name=TRENDS[tr], linked=LINKED.get(i),
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
-        short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
+        new=False, short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
 status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 next · 024 + 025 due in R14', updated='10 Dec 2026',
+              new=['024','025'], new_since=13,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
+for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))
 print(len(cases), 'cases;', sum(1 for c in cases if c['verdict']), 'with verdicts')

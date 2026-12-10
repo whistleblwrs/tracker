@@ -56,11 +56,21 @@ def head(title, desc, path, og):
 <script data-goatcounter="https://whistleblwrs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head><body>'''
 
+NEWC = [c for c in C if c.get('new')]
+def _just():
+    if not NEWC: return ''
+    fx = []
+    for c in NEWC:
+        f = f"{c['hc']} {c['score']} {c['ac']}"
+        if f not in fx: fx.append(f)
+    return (f'<a class="m just" href="{NEWC[0]["url"]}"><span class="jl">JUST LOGGED:</span> '
+            f'{" + ".join(c["id"] for c in NEWC)} · {" · ".join(fx)} →</a>')
+JUST = _just()
 def top(on):
     nav = [('Tracker', TR, 'tracker'), ('How we log', '/how-we-log/', 'method'), ('Corrections', '/how-we-log/#corrections', 'corr')]
     links = ''.join(f'<a href="{h}"{" class=on" if k == on else ""}>{t}</a>' for t, h, k in nav)
     return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · REVIEWING GW{ST['reviewing']}</b></span>
-<span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span></div></div>
+<span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span>{JUST}</div></div>
 <div class="wrap"><div class="top"><a href="/var-error-tracker/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
 <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
 
@@ -89,7 +99,7 @@ def tracker(tab, sub, title, desc):
 <h1>Every VAR error.<br><span>Logged as it happens.</span></h1>
 <p class="lede">{len(C)} so far. Each one with the footage, the law and what the Premier League's own panel said. You judge.</p>
 <div class="btns"><a class="btn p" href="/var-error-tracker/#cork">See the board</a><a class="btn" href="/how-we-log/">How we log</a></div></div>
-<div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{ST['logged_to']}</div></div></section>
+<div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{ST['logged_to']}</div>{f'<a class="plus" href="{NEWC[0]["url"]}">+{len(NEWC)} SINCE GW{ST["new_since"]}</a>' if NEWC else ''}</div></section>
 {strip_stats()}
 <div class="tabs" role="tablist">{tablinks}</div>
 <section class="tab" id="board"><div class="filters"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button>{chips}
