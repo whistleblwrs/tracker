@@ -74,7 +74,7 @@ def top(on):
 <div class="wrap"><div class="top"><a href="/var-error-tracker/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
 <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
 
-LONG = dict(id='gTDVruH6I_8', kicker='THE RECORD · 10-WEEK REVIEW', title="All 24 VAR errors so far. Who's top?", runtime='20:28', thumb='/assets/img/review_10wr.jpg')
+LONG = dict(id='O5_fWOUQRrk', kicker='THE RECORD · 10-WEEK REVIEW', title="All 24 VAR errors so far. Who's top?", runtime='20:23', thumb='/assets/img/review_10wr.jpg')
 def ytid(u):
     return u.split('/shorts/')[-1] if '/shorts/' in u else u.split('youtu.be/')[-1].split('?')[0]
 def foot():
