@@ -3,11 +3,12 @@
   "logged_to": 14,
   "reviewing": 15,
   "under_review": null,
-  "panel_watch": "R13 next · 024 + 025 due in R14",
-  "updated": "10 Dec 2026",
+  "panel_watch": "R13 next · 024, 025 + 026 due in R14",
+  "updated": "12 Dec 2026",
   "new": [
    "024",
-   "025"
+   "025",
+   "026"
   ],
   "new_since": 13,
   "next_gw": 15,
@@ -960,6 +961,52 @@
    "pundit": [],
    "new": true,
    "short_url": "https://youtube.com/shorts/WYiTbuQEMp4",
+   "review_url": null,
+   "review_ts": null
+  },
+  {
+   "id": "026",
+   "gw": 14,
+   "date": "Sun 6 Dec",
+   "home": "Everton",
+   "away": "Fulham",
+   "hc": "EVE",
+   "ac": "FUL",
+   "score": "2–2",
+   "minute": "45'",
+   "on_day": "Play on (no foul)",
+   "short": "Red missed",
+   "ref": "Sam Barrott",
+   "var": "Alex Chilowicz",
+   "avar": "",
+   "helped": "Everton",
+   "hurt": "Fulham",
+   "rc": false,
+   "panel": "Pending (R14)",
+   "outcome": "pending",
+   "badge": "Panel: pending",
+   "badge_c": "gold",
+   "trend": "red",
+   "trend_name": "Red or not?",
+   "linked": null,
+   "verdict": "Webb's own test: studs? No. Does the scissor close? Yes: King's leg is trapped between both of Mykolenko's. And the Law doesn't even need that. He's lunged in and he's clearly endangering an opponent. Murphy's right, he got lucky, and VAR didn't even send the ref to the monitor. That's a free kick and a red.",
+   "plain": "Waiting on the panel (Key Match Incidents, Round 14).",
+   "official": [
+    {
+     "who": "Howard Webb",
+     "role": "Pro Ref chief · Mic'd Up · speaking on Case 009",
+     "quote": "…or there'd been a closing of the scissor, I think we'd probably come out with a different outcome."
+    }
+   ],
+   "pundit": [
+    {
+     "who": "Danny Murphy",
+     "role": "Match of the Day",
+     "quote": "Intention isn't relevant… he's got lucky."
+    }
+   ],
+   "new": true,
+   "short_url": "https://youtube.com/shorts/MAVhmNmypZk",
    "review_url": null,
    "review_ts": null
   }

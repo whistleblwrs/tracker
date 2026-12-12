@@ -1,4 +1,4 @@
-# Source: WhistleBlwrs VAR Error Tracker (whistleblwrs.com). Updated 10 Dec 2026
+# Source: WhistleBlwrs VAR Error Tracker (whistleblwrs.com). Updated 12 Dec 2026
 case,gameweek,date,home,score,away,minute,on_the_day,what_went_wrong,referee,var,helped,hurt,could_have_changed_result,pl_panel,pl_panel_outcome,trend,case_page
 001,1,Sun 23 Aug,Brighton,4–0,Aston Villa,79',No pen,No ball played,Peter Bankes,Matt Donohue,Aston Villa,Brighton,No,Ref wrong 1:4 · VAR backed 3:2,Ref wrong · VAR excused,Pen or no pen?,https://whistleblwrs.com/case/001-brighton-aston-villa-no-ball-played/
 002,2,Mon 31 Aug,Aston Villa,0–1,Arsenal,90+8',No pen,Standing leg hit,Jarred Gillett,James Bell,Aston Villa,Arsenal,No,VAR error 0:5,Panel: VAR error,Pen or no pen?,https://whistleblwrs.com/case/002-aston-villa-arsenal-standing-leg-hit/
@@ -26,3 +26,4 @@ case,gameweek,date,home,score,away,minute,on_the_day,what_went_wrong,referee,var
 023,12,Sun 29 Nov,Arsenal,2–2,Man City,90+6',No pen,Handball missed,John Brooks,Darren England,Arsenal,Man City,Yes,VAR error 0:5,Panel: VAR error,Handball or not?,https://whistleblwrs.com/case/023-arsenal-man-city-handball-missed/
 024,14,Sat 5 Dec,Chelsea,3–0,Liverpool,3',No pen,Trip missed,Simon Hooper,Craig Pawson,Liverpool,Chelsea,No,Pending (R14),Panel: pending,Pen or no pen?,https://whistleblwrs.com/case/024-chelsea-liverpool-trip-missed/
 025,14,Sat 5 Dec,Chelsea,3–0,Liverpool,23',No pen,Handball missed,Simon Hooper,Craig Pawson,Liverpool,Chelsea,No,Pending (R14),Panel: pending,Handball or not?,https://whistleblwrs.com/case/025-chelsea-liverpool-handball-missed/
+026,14,Sun 6 Dec,Everton,2–2,Fulham,45',Play on (no foul),Red missed,Sam Barrott,Alex Chilowicz,Everton,Fulham,No,Pending (R14),Panel: pending,Red or not?,https://whistleblwrs.com/case/026-everton-fulham-red-missed/

@@ -5,7 +5,7 @@ links = json.loads((ROOT/'data/links.json').read_text())
 
 CODE = {'Brighton':'BHA','Aston Villa':'AVL','Arsenal':'ARS','Ipswich':'IPS','Liverpool':'LIV','Sunderland':'SUN',
         'Man United':'MUN','Man City':'MCI','Everton':'EVE','Chelsea':'CHE','Newcastle':'NEW','Leeds':'LEE',
-        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY'}
+        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY','Fulham':'FUL'}
 
 # id, gw, date, home, hs, as_, away, min, on_day, short, ref, var, avar, helped, hurt, rc, panel_text, outcome, trend
 R = [
@@ -35,6 +35,7 @@ R = [
  ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'VAR error 0:5','agrees','handball'),
  ('024',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"3'",'No pen','Trip missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','pen'),
  ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','handball'),
+ ('026',14,'Sun 6 Dec','Everton',2,2,'Fulham',"45'",'Play on (no foul)','Red missed','Sam Barrott','Alex Chilowicz','','Everton','Fulham',0,'Pending (R14)','pending','red'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -74,15 +75,17 @@ PLAIN = {
  '023':"All 5 said it was a penalty. All 5 said VAR should have stepped in.",
  '024':"Waiting on the panel (Key Match Incidents, Round 14).",
  '025':"Waiting on the panel (Key Match Incidents, Round 14).",
+ '026':"Waiting on the panel (Key Match Incidents, Round 14).",
 }
 OFFICIAL = {
+ '026': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · speaking on Case 009",'quote':'…or there\'d been a closing of the scissor, I think we\'d probably come out with a different outcome.'}],
  '022': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'certainly not clearly wrong.'},
          {'who':'FA commission','role':'Wrongful dismissal claim · 24 Nov','quote':'obvious error'}],
  '005': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'the VAR gets super-focused on Haaland.'}],
  '009': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'a good example really of how the referee’s call is working.'}],
  '023': [{'who':'Pro Ref','role':'Reply to Man City · reported by BBC, 3 Dec','quote':'VAR should have recommended a review, but the decision was subjective.','reported':True}],
 }
-PUNDIT = {'007':[{'who':'Alan Shearer','role':'Match of the Day','quote':"Isidor, I'm fairly certain, is not getting on the end of that ball."}]}
+PUNDIT = {'026':[{'who':'Danny Murphy','role':'Match of the Day','quote':"Intention isn't relevant… he's got lucky."}],'007':[{'who':'Alan Shearer','role':'Match of the Day','quote':"Isidor, I'm fairly certain, is not getting on the end of that ball."}]}
 
 cases = []
 for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
@@ -93,8 +96,8 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         new=False, short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 next · 024 + 025 due in R14', updated='10 Dec 2026',
-              new=['024','025'], new_since=13,  # NEW batch: replace (don't append) when the next GW's cases go in
+status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 next · 024, 025 + 026 due in R14', updated='12 Dec 2026',
+              new=['024','025','026'], new_since=13,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))

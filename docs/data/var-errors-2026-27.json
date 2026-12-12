@@ -1,6 +1,6 @@
 {
  "source": "WhistleBlwrs VAR Error Tracker (whistleblwrs.com)",
- "updated": "10 Dec 2026",
+ "updated": "12 Dec 2026",
  "logged_to_gw": 14,
  "var_errors": [
   {
@@ -522,6 +522,26 @@
    "pl_panel_outcome": "Panel: pending",
    "trend": "Handball or not?",
    "case_page": "https://whistleblwrs.com/case/025-chelsea-liverpool-handball-missed/"
+  },
+  {
+   "case": "026",
+   "gameweek": 14,
+   "date": "Sun 6 Dec",
+   "home": "Everton",
+   "score": "2–2",
+   "away": "Fulham",
+   "minute": "45'",
+   "on_the_day": "Play on (no foul)",
+   "what_went_wrong": "Red missed",
+   "referee": "Sam Barrott",
+   "var": "Alex Chilowicz",
+   "helped": "Everton",
+   "hurt": "Fulham",
+   "could_have_changed_result": "No",
+   "pl_panel": "Pending (R14)",
+   "pl_panel_outcome": "Panel: pending",
+   "trend": "Red or not?",
+   "case_page": "https://whistleblwrs.com/case/026-everton-fulham-red-missed/"
   }
  ]
 }
