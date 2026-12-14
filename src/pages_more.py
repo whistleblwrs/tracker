@@ -69,14 +69,15 @@ for name, (e, r) in RACE:
          VARURL(name), '/assets/og/home.jpg', body)
 
 # ---------- gameweek pages (/var-error-tracker/gw/<n>/)
-for g in range(1, ST['logged_to'] + 1):
+GWMAX = max([ST['logged_to']] + [c['gw'] for c in C])  # a GW still under review gets a page once a case from it is logged
+for g in range(1, GWMAX + 1):
     cs = [c for c in C if c['gw'] == g]
-    pn = (f'<a href="{GWURL(g - 1)}">← GW{g - 1}</a>' if g > 1 else '<span></span>') + (f'<a href="{GWURL(g + 1)}">GW{g + 1} →</a>' if g < ST['logged_to'] else '<span></span>')
-    gl = ''.join(f'<a class="cchip{" on" if k == g else ""}" href="{GWURL(k)}">GW{k}</a>' for k in range(1, ST['logged_to'] + 1))
+    pn = (f'<a href="{GWURL(g - 1)}">← GW{g - 1}</a>' if g > 1 else '<span></span>') + (f'<a href="{GWURL(g + 1)}">GW{g + 1} →</a>' if g < GWMAX else '<span></span>')
+    gl = ''.join(f'<a class="cchip{" on" if k == g else ""}" href="{GWURL(k)}">GW{k}</a>' for k in range(1, GWMAX + 1))
     lst = ''.join(mini_card(c) for c in cs) or '<div class="file" style="max-width:420px"><div class="tag">GW%d</div><p style="margin:8px 0 0">Checked. None logged.</p></div>' % g
     body = f'''<div class="crumb"><a href="{TR}">← The board</a></div>
 <section class="clubhead"><div><div class="kick">GAMEWEEK · PREMIER LEAGUE 26/27</div><h1 class="cname">GW{g}</h1>
-<p class="lede">Every VAR error in Gameweek {g}.</p></div><div class="cnet"><b>{len(cs)}</b><span>VAR ERROR{"S" if len(cs) != 1 else ""} LOGGED</span></div></section>
+<p class="lede">Every VAR error in Gameweek {g}.{' Still reviewing this gameweek: more may be added.' if g > ST['logged_to'] else ''}</p></div><div class="cnet"><b>{len(cs)}</b><span>VAR ERROR{"S" if len(cs) != 1 else ""} LOGGED</span></div></section>
 <div class="ccol1">{lst}</div><nav class="pn">{pn}</nav><div class="cchips" style="margin-top:18px">{gl}</div>'''
     page(f"GW{g} · Every Premier League VAR error, 26/27 | WhistleBlwrs", f"Every Premier League VAR error in Gameweek {g} of 2026/27: {len(cs)} logged, with the footage, the law and the panel's vote.",
          GWURL(g), '/assets/og/home.jpg', body)
@@ -99,7 +100,7 @@ rows_html = ''.join(f'<a class="lr" href="{SITE}{CLUBURL(n)}" target="_blank" re
                     '</span><span class="pos">' + (f'<i style="width:{NET[n] / mx * 100:.0f}%"></i>' if NET[n] > 0 else '') + f'</span><span class="v {"p" if NET[n] > 0 else "n" if NET[n] < 0 else ""}">{("+" if NET[n] > 0 else "") + str(NET[n])}</span></a>' for n in lg)
 emb = f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Justice League 26/27 · WhistleBlwrs</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{TR}justice-league/"><link rel="stylesheet" href="/assets/style.css"></head><body class="embed">
-<div class="eh"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"><div><b>JUSTICE LEAGUE 26/27</b><span>+1 for every VAR error in a club's favour, −1 against · GW1–{ST['logged_to']}</span></div></div>
+<div class="eh"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"><div><b>JUSTICE LEAGUE 26/27</b><span>+1 for every VAR error in a club's favour, −1 against · GW1–{GWMAX}</span></div></div>
 <div class="lg">{rows_html}</div><a class="ef" href="{SITE}{TR}justice-league/" target="_blank" rel="noopener">Every case at whistleblwrs.com →</a></body></html>'''
 (S/'embed/justice-league').mkdir(parents=True, exist_ok=True); (S/'embed/justice-league/index.html').write_text(emb)
-print('extras: clubs', len(CLUBS), '· VARs', len(RACE), '· GWs', ST['logged_to'], '· data + embed')
+print('extras: clubs', len(CLUBS), '· VARs', len(RACE), '· GWs', GWMAX, '· data + embed')

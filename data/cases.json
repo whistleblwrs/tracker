@@ -3,16 +3,14 @@
   "logged_to": 14,
   "reviewing": 15,
   "under_review": null,
-  "panel_watch": "R13 next · 024, 025 + 026 due in R14",
-  "updated": "12 Dec 2026",
+  "panel_watch": "R13 in · nothing for us · 024, 025 + 026 due in R14 · 027 in R15",
+  "updated": "14 Dec 2026",
   "new": [
-   "024",
-   "025",
-   "026"
+   "027"
   ],
-  "new_since": 13,
-  "next_gw": 15,
-  "next_kickoff": "2026-12-12T15:00:00Z"
+  "new_since": 14,
+  "next_gw": 16,
+  "next_kickoff": "2026-12-19T15:00:00Z"
  },
  "trends": {
   "goal": "Goal or no goal?",
@@ -925,7 +923,7 @@
    "plain": "Waiting on the panel (Key Match Incidents, Round 14).",
    "official": [],
    "pundit": [],
-   "new": true,
+   "new": false,
    "short_url": "https://youtube.com/shorts/WYiTbuQEMp4",
    "review_url": null,
    "review_ts": null
@@ -959,7 +957,7 @@
    "plain": "Waiting on the panel (Key Match Incidents, Round 14).",
    "official": [],
    "pundit": [],
-   "new": true,
+   "new": false,
    "short_url": "https://youtube.com/shorts/WYiTbuQEMp4",
    "review_url": null,
    "review_ts": null
@@ -1005,8 +1003,42 @@
      "quote": "Intention isn't relevant… he's got lucky."
     }
    ],
-   "new": true,
+   "new": false,
    "short_url": "https://youtube.com/shorts/MAVhmNmypZk",
+   "review_url": null,
+   "review_ts": null
+  },
+  {
+   "id": "027",
+   "gw": 15,
+   "date": "Sat 12 Dec",
+   "home": "Man City",
+   "away": "Chelsea",
+   "hc": "MCI",
+   "ac": "CHE",
+   "score": "3–3",
+   "minute": "84'",
+   "on_day": "Goal stood",
+   "short": "Foul missed",
+   "ref": "Sam Barrott",
+   "var": "Paul Tierney",
+   "avar": "",
+   "helped": "Man City",
+   "hurt": "Chelsea",
+   "rc": true,
+   "panel": "Pending (R15)",
+   "outcome": "pending",
+   "badge": "Panel: pending",
+   "badge_c": "gold",
+   "trend": "goal",
+   "trend_name": "Goal or no goal?",
+   "linked": null,
+   "verdict": "For me, it's a clear foul. If Colwill doesn't clatter the keeper, there's most likely no goal. Small push, weak push, however you judge it, we can all see the impact. The law is pretty simple: push an opponent carelessly, it's a direct free kick. Guéhi's barely looking at the ball. Hands on his back, straight into the keeper. And VAR had five minutes to see it.",
+   "plain": "Waiting on the panel (Key Match Incidents, Round 15).",
+   "official": [],
+   "pundit": [],
+   "new": true,
+   "short_url": "https://youtube.com/shorts/42umPOPhMUo",
    "review_url": null,
    "review_ts": null
   }

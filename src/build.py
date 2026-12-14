@@ -99,7 +99,7 @@ def tracker(tab, sub, title, desc):
 <h1>Every VAR error.<br><span>Logged as it happens.</span></h1>
 <p class="lede">{len(C)} so far. Each one with the footage, the law and what the Premier League's own panel said. You judge.</p>
 <div class="btns"><a class="btn p" href="/var-error-tracker/#cork">See the board</a><a class="btn" href="/how-we-log/">How we log</a></div></div>
-<div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{ST['logged_to']}</div>{f'<a class="plus" href="{NEWC[0]["url"]}">+{len(NEWC)} SINCE GW{ST["new_since"]}</a>' if NEWC else ''}</div></section>
+<div class="bigcount"><div class="n">{len(C)}</div><div class="l">VAR ERRORS · GW1–{max([ST['logged_to']] + [c['gw'] for c in C])}</div>{f'<a class="plus" href="{NEWC[0]["url"]}">+{len(NEWC)} SINCE GW{ST["new_since"]}</a>' if NEWC else ''}</div></section>
 {strip_stats()}
 <div class="tabs" role="tablist">{tablinks}</div>
 <section class="tab" id="board"><div class="filters"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button>{chips}

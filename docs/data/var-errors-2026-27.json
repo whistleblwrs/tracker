@@ -1,6 +1,6 @@
 {
  "source": "WhistleBlwrs VAR Error Tracker (whistleblwrs.com)",
- "updated": "12 Dec 2026",
+ "updated": "14 Dec 2026",
  "logged_to_gw": 14,
  "var_errors": [
   {
@@ -542,6 +542,26 @@
    "pl_panel_outcome": "Panel: pending",
    "trend": "Red or not?",
    "case_page": "https://whistleblwrs.com/case/026-everton-fulham-red-missed/"
+  },
+  {
+   "case": "027",
+   "gameweek": 15,
+   "date": "Sat 12 Dec",
+   "home": "Man City",
+   "score": "3–3",
+   "away": "Chelsea",
+   "minute": "84'",
+   "on_the_day": "Goal stood",
+   "what_went_wrong": "Foul missed",
+   "referee": "Sam Barrott",
+   "var": "Paul Tierney",
+   "helped": "Man City",
+   "hurt": "Chelsea",
+   "could_have_changed_result": "Yes",
+   "pl_panel": "Pending (R15)",
+   "pl_panel_outcome": "Panel: pending",
+   "trend": "Goal or no goal?",
+   "case_page": "https://whistleblwrs.com/case/027-man-city-chelsea-foul-missed/"
   }
  ]
 }

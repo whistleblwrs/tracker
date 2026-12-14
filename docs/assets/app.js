@@ -21,7 +21,7 @@ tabs.forEach(b=>b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.
 addEventListener('popstate',()=>{const a=tabs.find(x=>location.pathname===x.getAttribute('href'));openTab(a?a.dataset.t:'board')});
 // ---------- board
 const cols=$('#cols'), cards={};
-const maxGW=D.status.logged_to;cols.style.setProperty('--gws',maxGW);
+const maxGW=Math.max(D.status.logged_to,...D.cases.map(c=>c.gw));cols.style.setProperty('--gws',maxGW);
 for(let g=1;g<=maxGW;g++){const col=document.createElement('div');col.className='col';
  col.innerHTML='<a class="gwl" href="/var-error-tracker/gw/'+g+'/">GW'+g+'</a>';const st=document.createElement('div');st.className='stack';
  C.filter(c=>c.gw===g).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='card';

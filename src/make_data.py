@@ -36,6 +36,7 @@ R = [
  ('024',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"3'",'No pen','Trip missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','pen'),
  ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','handball'),
  ('026',14,'Sun 6 Dec','Everton',2,2,'Fulham',"45'",'Play on (no foul)','Red missed','Sam Barrott','Alex Chilowicz','','Everton','Fulham',0,'Pending (R14)','pending','red'),
+ ('027',15,'Sat 12 Dec','Man City',3,3,'Chelsea',"84'",'Goal stood','Foul missed','Sam Barrott','Paul Tierney','','Man City','Chelsea',1,'Pending (R15)','pending','goal'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -76,6 +77,7 @@ PLAIN = {
  '024':"Waiting on the panel (Key Match Incidents, Round 14).",
  '025':"Waiting on the panel (Key Match Incidents, Round 14).",
  '026':"Waiting on the panel (Key Match Incidents, Round 14).",
+ '027':"Waiting on the panel (Key Match Incidents, Round 15).",
 }
 OFFICIAL = {
  '026': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · speaking on Case 009",'quote':'…or there\'d been a closing of the scissor, I think we\'d probably come out with a different outcome.'}],
@@ -96,9 +98,9 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         new=False, short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 next · 024, 025 + 026 due in R14', updated='12 Dec 2026',
-              new=['024','025','026'], new_since=13,  # NEW batch: replace (don't append) when the next GW's cases go in
-              next_gw=15, next_kickoff='2026-12-12T15:00:00Z')
+status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 in · nothing for us · 024, 025 + 026 due in R14 · 027 in R15', updated='14 Dec 2026',
+              new=['027'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
+              next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))
 print(len(cases), 'cases;', sum(1 for c in cases if c['verdict']), 'with verdicts')
