@@ -33,9 +33,9 @@ R = [
  ('021', 10, 'Fri 6 Nov', 'Everton', 3, 1, 'Coventry', "38'", 'No pen', 'Hair pull missed', 'Stuart Attwell', 'Tim Wood', 'Gary Beswick', 'Everton', 'Coventry', 0, 'VAR error 0:5', 'agrees', 'hold'),
  ('022',11,'Sun 22 Nov','Liverpool',4,0,'Man United',"8'",'Red given (DOGSO)','Wrong red','Sam Barrott','John Brooks','Paul Howard','Liverpool','Man United',0,'Backed ref 5:0 · VAR 5:0 (R11) · red rescinded by FA 24 Nov','overturned','red'),
  ('023',12,'Sun 29 Nov','Arsenal',2,2,'Man City',"90+6'",'No pen','Handball missed','John Brooks','Darren England','','Arsenal','Man City',1,'VAR error 0:5','agrees','handball'),
- ('024',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"3'",'No pen','Trip missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','pen'),
- ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Pending (R14)','pending','handball'),
- ('026',14,'Sun 6 Dec','Everton',2,2,'Fulham',"45'",'Play on (no foul)','Red missed','Sam Barrott','Alex Chilowicz','','Everton','Fulham',0,'Pending (R14)','pending','red'),
+ ('024',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"3'",'No pen','Trip missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'Ref wrong 1:4 · VAR error 2:3','agrees','pen'),
+ ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'No offence 4:1 (ref + VAR backed 4:1)','nooffence','handball'),
+ ('026',14,'Sun 6 Dec','Everton',2,2,'Fulham',"45'",'Play on (no foul)','Red missed','Sam Barrott','Alex Chilowicz','','Everton','Fulham',0,'Not a red 5:0 · missed foul + yellow 5:0','other','red'),
  ('027',15,'Sat 12 Dec','Man City',3,3,'Chelsea',"84'",'Goal stood','Foul missed','Sam Barrott','Paul Tierney','','Man City','Chelsea',1,'Pending (R15)','pending','goal'),
 ]
 
@@ -45,6 +45,8 @@ OUTCOME = {  # badge on every card
  'agrees':('Panel: VAR error','kmi'), 'excused':('Ref wrong · VAR excused','red'),
  'overturned':('Panel backed it · FA overturned','red'), 'other':('Panel: 2nd yellow only','grey'),
  'nooffence':('Panel: no offence','grey'), 'notlisted':('Panel: not listed','grey'), 'pending':('Panel: pending','gold')}
+STAMP_OVR = {'026': 'YELLOW, NOT RED'}   # panel: foul + yellow missed, below red (R14)
+BADGE_OVR = {'026': 'Panel: yellow, not red'}
 LINKED = {'007':'022','022':'007','014':'015','015':'014','016':'017','017':'016','018a':'018b','018b':'018a','024':'025','025':'024'}
 
 # Verdicts: AL's sign-off doc (draft until signed off). Only the cases used in the stills are filled here; build pulls the rest from the doc export.
@@ -74,9 +76,9 @@ PLAIN = {
  '021':"All 5 said VAR should have stepped in.",
  '022':"All 5 backed the red, and all 5 backed VAR. The FA rescinded the red on 24 Nov.",
  '023':"All 5 said it was a penalty. All 5 said VAR should have stepped in.",
- '024':"Waiting on the panel (Key Match Incidents, Round 14).",
- '025':"Waiting on the panel (Key Match Incidents, Round 14).",
- '026':"Waiting on the panel (Key Match Incidents, Round 14).",
+ '024':"4 of 5 said it was a penalty. 3 of 5 said VAR should have stepped in.",
+ '025':"4 of 5 said there's no conclusive evidence the ball hit his arm, so no penalty.",
+ '026':"All 5 said it wasn't a red. All 5 also said the ref should've given a free kick and a yellow.",
  '027':"Waiting on the panel (Key Match Incidents, Round 15).",
 }
 OFFICIAL = {
@@ -85,7 +87,8 @@ OFFICIAL = {
          {'who':'FA commission','role':'Wrongful dismissal claim · 24 Nov','quote':'obvious error'}],
  '005': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'the VAR gets super-focused on Haaland.'}],
  '009': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'a good example really of how the referee’s call is working.'}],
- '023': [{'who':'Pro Ref','role':'Reply to Man City · reported by BBC, 3 Dec','quote':'VAR should have recommended a review, but the decision was subjective.','reported':True}],
+ '023': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · 15 Dec",'quote':'it definitely does hit the right arm.'},
+         {'who':'Pro Ref','role':'Reply to Man City · reported by BBC, 3 Dec','quote':'VAR should have recommended a review, but the decision was subjective.','reported':True}],
 }
 PUNDIT = {'026':[{'who':'Danny Murphy','role':'Match of the Day','quote':"Intention isn't relevant… he's got lucky."}],'007':[{'who':'Alan Shearer','role':'Match of the Day','quote':"Isidor, I'm fairly certain, is not getting on the end of that ball."}]}
 
@@ -94,11 +97,11 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
     L = links.get(i, {})
     cases.append(dict(id=i, gw=gw, date=date, home=h, away=a, hc=CODE[h], ac=CODE[a], score=f'{hs}–{as_}', minute=mn,
         on_day=od, short=short, ref=ref, var=var, avar=avar, helped=hp, hurt=ht, rc=bool(rc), panel=pt, outcome=oc,
-        badge=OUTCOME[oc][0], badge_c=OUTCOME[oc][1], trend=tr, trend_name=TRENDS[tr], linked=LINKED.get(i),
+        badge=BADGE_OVR.get(i, OUTCOME[oc][0]), stamp=STAMP_OVR.get(i), badge_c=OUTCOME[oc][1], trend=tr, trend_name=TRENDS[tr], linked=LINKED.get(i),
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         new=False, short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R13 in · nothing for us · 024, 025 + 026 due in R14 · 027 in R15', updated='14 Dec 2026',
+status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='16 Dec 2026',
               new=['027'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])

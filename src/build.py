@@ -183,7 +183,7 @@ for k, c in enumerate(C):
     date = (c['date'] + ' · ') if c['date'] else ''
     p = head(t, d, c['url'], f"/assets/og/case-{c['id']}.jpg") + top('tracker') + f'''<main class="wrap">
 <div class="crumb"><a href="/var-error-tracker/">← The board</a> · <a href="{GWURL(c['gw'])}">GW{c['gw']}</a></div>
-<div class="casegrid"><article class="file"><div class="stamp {c['badge_c']}">{STAMP[c['outcome']]}</div>
+<div class="casegrid"><article class="file"><div class="stamp {c['badge_c']}">{c.get('stamp') or STAMP[c['outcome']]}</div>
 <div class="tag">CASE FILE · GW{c['gw']}</div><div class="cn">{c['id']}</div>
 <div class="fxl">{clubl(c['home'])} {c['score']} {clubl(c['away'])}<span class="cliptip" hidden>Tap a club to see every VAR error for and against them</span></div><div class="meta">{date}{c['minute']}</div>
 <div class="facts">{fh}</div>

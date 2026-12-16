@@ -1,6 +1,6 @@
 {
  "source": "WhistleBlwrs VAR Error Tracker (whistleblwrs.com)",
- "updated": "14 Dec 2026",
+ "updated": "16 Dec 2026",
  "logged_to_gw": 14,
  "var_errors": [
   {
@@ -498,8 +498,8 @@
    "helped": "Liverpool",
    "hurt": "Chelsea",
    "could_have_changed_result": "No",
-   "pl_panel": "Pending (R14)",
-   "pl_panel_outcome": "Panel: pending",
+   "pl_panel": "Ref wrong 1:4 · VAR error 2:3",
+   "pl_panel_outcome": "Panel: VAR error",
    "trend": "Pen or no pen?",
    "case_page": "https://whistleblwrs.com/case/024-chelsea-liverpool-trip-missed/"
   },
@@ -518,8 +518,8 @@
    "helped": "Liverpool",
    "hurt": "Chelsea",
    "could_have_changed_result": "No",
-   "pl_panel": "Pending (R14)",
-   "pl_panel_outcome": "Panel: pending",
+   "pl_panel": "No offence 4:1 (ref + VAR backed 4:1)",
+   "pl_panel_outcome": "Panel: no offence",
    "trend": "Handball or not?",
    "case_page": "https://whistleblwrs.com/case/025-chelsea-liverpool-handball-missed/"
   },
@@ -538,8 +538,8 @@
    "helped": "Everton",
    "hurt": "Fulham",
    "could_have_changed_result": "No",
-   "pl_panel": "Pending (R14)",
-   "pl_panel_outcome": "Panel: pending",
+   "pl_panel": "Not a red 5:0 · missed foul + yellow 5:0",
+   "pl_panel_outcome": "Panel: yellow, not red",
    "trend": "Red or not?",
    "case_page": "https://whistleblwrs.com/case/026-everton-fulham-red-missed/"
   },
