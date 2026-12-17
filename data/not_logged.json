@@ -1,7 +1,15 @@
 [
- {"k": "r12-383", "gw": 12, "date": "Sun 29 Nov", "home": "Arsenal", "away": "Man City", "score": "2–2", "minute": "83'",
+ {
+  "k": "r12-383",
+  "gw": 12,
+  "date": "Sun 29 Nov",
+  "home": "Arsenal",
+  "away": "Man City",
+  "score": "2–2",
+  "minute": "83'",
   "incident": "Gabriel on Donnarumma, before Timber's goal",
   "panel": "Foul by Gabriel 4:1. VAR should have stepped in 3:2.",
   "why": "He's got eyes on the ball, he's getting held himself, his arm's just there. That's every corner in the league. Normal box grappling. Not clear and obvious, so not a VAR error.",
-  "video": ""}
+  "video": "https://www.youtube.com/shorts/IM02jQ3KL7E"
+ }
 ]
