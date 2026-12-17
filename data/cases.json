@@ -7,7 +7,8 @@
   "updated": "17 Dec 2026",
   "new": [
    "027",
-   "028"
+   "028",
+   "029"
   ],
   "new_since": 14,
   "next_gw": 16,
@@ -1199,6 +1200,48 @@
    "review_url": null,
    "review_ts": null,
    "early": false,
+   "called": ""
+  },
+  {
+   "id": "029",
+   "gw": 15,
+   "date": "Sat 12 Dec",
+   "home": "Liverpool",
+   "away": "Leeds",
+   "hc": "LIV",
+   "ac": "LEE",
+   "score": "0–0",
+   "minute": "39'",
+   "on_day": "No pen",
+   "short": "Foul missed",
+   "ref": "Stuart Attwell",
+   "var": "Paul Howard",
+   "avar": "",
+   "helped": "Leeds",
+   "hurt": "Liverpool",
+   "rc": true,
+   "panel": "Pending (R15)",
+   "outcome": "pending",
+   "badge": "Panel: pending",
+   "stamp": null,
+   "badge_c": "gold",
+   "trend": "pen",
+   "trend_name": "Pen or no pen?",
+   "linked": null,
+   "verdict": "Wirtz has already played it to Isak. Elvedi slides in after the ball's gone and takes his standing foot: no attempt at the ball, so it's a foul, and in the box that's a penalty. Two ex-refs said Wirtz pushed the ball too far. He didn't. He passed it.",
+   "plain": "Waiting on the panel (Key Match Incidents, Round 15).",
+   "official": [],
+   "pundit": [],
+   "new": true,
+   "novideo": {
+    "kind": "early",
+    "img": "/assets/img/case-029.jpg",
+    "note": "Our early call. The full breakdown comes in The Record."
+   },
+   "short_url": null,
+   "review_url": null,
+   "review_ts": null,
+   "early": true,
    "called": ""
   }
  ]

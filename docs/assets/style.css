@@ -350,7 +350,7 @@ button.cchip{cursor:pointer;font-family:inherit}
 .ibn{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px}.ibn a{color:inherit}
 @media(max-width:760px){.ibx{grid-template-columns:1fr}}
 
-.nvtag.early{background:#c8102e;color:#fff;display:inline-block;width:auto}
+.nvtag.early{background:#c8102e;color:#fff;display:table;padding:2px 6px}
 .new.early{background:#c8102e!important;color:#fff!important}
 .just.early .jl{color:#ff4d5e}
 .still .called{display:block;font:400 14px/1.2 'Bebas Neue',sans-serif;letter-spacing:.08em;color:#e8b33a;margin:2px 0 4px}
