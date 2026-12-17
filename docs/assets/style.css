@@ -341,3 +341,5 @@ button.cchip{cursor:pointer;font-family:inherit}
 .still img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .still figcaption{padding:12px 14px;font-size:14px;line-height:1.45;color:#cfc6b6}
 .nvtag{display:block;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;color:#e8b33a;font-size:15px;margin-bottom:4px}
+.lk.kmi{border-color:#3b6fd8;color:#9fbcff}
+.kc:target{outline:2px solid #e8b33a;outline-offset:3px;scroll-margin-top:90px}

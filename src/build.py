@@ -10,6 +10,12 @@ import re as _re
 def slugify(s): return _re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ö','o').replace('é','e')).strip('-')
 for _c in C: _c['url'] = f"/case/{_c['id']}-{slugify(_c['home'])}-{slugify(_c['away'])}-{slugify(_c['short'])}/"
 URL = {c['id']: c['url'] for c in C}
+try:  # case -> its KMI card on /kmi-panel/ (penalty/VAR row first if a case matches several)
+    _K = json.loads((ROOT/'data/kmi.json').read_text())['rows']
+    KMICARD = {}
+    for _x in _K:
+        if _x.get('case') and _x['case'] not in KMICARD: KMICARD[_x['case']] = _x
+except FileNotFoundError: KMICARD = {}
 TR = '/var-error-tracker/'
 TABS = [('board', '', 'The board', 'VAR Error Tracker 26/27 · Every Premier League VAR error | WhistleBlwrs', "Every Premier League VAR error of 2026/27, logged as it happens. {n} so far, each with the footage, the law and the panel's vote."),
         ('league', 'justice-league/', 'Justice League', "Justice League 26/27 · Which clubs VAR has helped and hurt | WhistleBlwrs", "Every Premier League club ranked by the VAR errors in their favour and against them, 2026/27."),
@@ -160,6 +166,7 @@ for k, c in enumerate(C):
     if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
     if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{LONG["id"]}" data-start="{c["review_url"].split("t=")[1]}">▶ In the 10-Week Review · {c["review_ts"]}</button>'
     if c['linked']: lk += f'<a class="lk gold" href="{URL[c["linked"]]}">Linked: case {c["linked"]} →</a>'
+    if c['id'] in KMICARD: lk += f'<a class="lk kmi" href="/kmi-panel/#{KMICARD[c["id"]]["k"]}">See the panel\'s ruling · R{KMICARD[c["id"]]["round"]} →</a>'
     lk += f'<a class="lk" href="{TR}?trend={c["trend"]}">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
     if vid:
