@@ -64,6 +64,10 @@ def head(title, desc, path, og):
 
 NEWC = [c for c in C if c.get('new')]
 def _just():
+    EC = [c for c in C if c.get('early')]
+    if EC:
+        return (f'<a class="m just early" href="{EC[-1]["url"]}"><span class="jl">EARLY CALL:</span> '
+                + ' · '.join(f"{c['home']} v {c['away']} {c['minute']}" for c in EC[-2:]) + ' →</a>')
     if not NEWC: return ''
     fx = []
     for c in NEWC:
@@ -181,12 +185,13 @@ for k, c in enumerate(C):
     else:  # logged without a video (AL, 17 Dec): still + where the breakdown will be
         nv = c.get('novideo') or {}
         side = f'''<figure class="still"><img src="{nv.get('img', f"/assets/og/case-{c['id']}.jpg")}" alt="Case {c['id']}: {E(c['home'])} v {E(c['away'])}, {c['minute']}" loading="lazy">
-<figcaption><span class="nvtag">LOGGED · NO VIDEO</span>{E(nv.get('note', ''))}</figcaption></figure>'''
+<figcaption><span class="nvtag{' early' if c.get('early') else ''}">{'EARLY CALL · RECORD COMING' if c.get('early') else 'LOGGED · NO VIDEO'}</span>{('<span class="called">Called ' + E(c['called']) + '</span>') if c.get('early') and c.get('called') else ''}{E(nv.get('note', ''))}</figcaption></figure>'''
+        if c.get('early') and nv.get('post'): side += f'<a class="lk r" style="margin-top:10px" href="{nv["post"]}" target="_blank" rel="noopener">See the Early Call →</a>'
     if c['official']: side += f'<div class="box off"><div class="bl">THE OFFICIAL LINE</div>{quotes(c["official"])}</div>'
     if c['pundit']: side += f'<div class="box pun"><div class="bl">WHAT THEY SAID</div>{quotes(c["pundit"])}</div>'
     argue = c['short_url'] or c['review_url'] or YT
     side += f'''<section class="vote" data-case="{c['id']}"><div class="bl">YOUR VERDICT</div>
-<h3>Was this a VAR error?</h3>
+<h3>{'Agree with our early call?' if c.get('early') else 'Was this a VAR error?'}</h3>
 <div class="vbtns"><button type="button" class="vb yes" data-v="yes">VAR error</button><button type="button" class="vb no" data-v="no">Not an error</button></div>
 <div class="vcard" hidden></div>
 <div class="vres" hidden><div class="three"><div><span>FANS</span><b class="fans">–</b><i class="fansn"></i></div>

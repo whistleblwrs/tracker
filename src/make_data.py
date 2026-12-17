@@ -105,6 +105,11 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
         new=False, novideo=NOVIDEO.get(i), short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
+for c in cases:  # Early Call (A, 17 Dec): on until The Record (short) or a review link is added
+    nv = c['novideo'] or {}
+    c['early'] = nv.get('kind') == 'early' and not c['short_url'] and not c['review_url']
+    c['called'] = nv.get('called', '')
+
 status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='17 Dec 2026',
               new=['027', '028'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
