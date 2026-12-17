@@ -40,6 +40,9 @@ R = [
  ('028',12,'Sat 28 Nov','Man United',0,4,'Brentford',"61'",'Corner (no pen)','Foul missed','Rob Jones','Andrew Kitchen','','Man United','Brentford',0,'VAR error 0:5','agrees','pen'),
  ('029',15,'Sat 12 Dec','Liverpool',0,0,'Leeds',"39'",'No pen','Foul missed','Stuart Attwell','Paul Howard','','Leeds','Liverpool',1,'Pending (R15)','pending','pen'),
  ('030',15,'Sun 13 Dec','Sunderland',2,2,'Nottingham Forest',"52'",'Goal stood','Offside missed','Rob Jones','Tony Harrington','','Nottingham Forest','Sunderland',1,'Pending (R15)','pending','goal'),
+ ('031',2,'Sun 30 Aug','Leeds',1,1,'Brentford',"66'",'No pen','Foul missed','Tony Harrington','Neil Davies','','Leeds','Brentford',1,'Ref wrong 4:1 · VAR backed 3:2','excused','pen'),
+ ('032',6,'Sun 11 Oct','Crystal Palace',3,1,'Nottingham Forest',"45+3'",'Goal stood','Handball missed','Peter Bankes','Darren England','','Crystal Palace','Nottingham Forest',0,'Ref wrong 3:2 · VAR backed 5:0','excused','handball'),
+ ('033',8,'Sat 24 Oct','Chelsea',0,2,'Tottenham',"84'",'No pen','Hold missed','Chris Kavanagh','John Brooks','Richard West','Chelsea','Tottenham',0,'Ref wrong 3:2 · VAR backed 3:2','excused','hold'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -50,7 +53,7 @@ OUTCOME = {  # badge on every card
  'nooffence':('Panel: no offence','grey'), 'notlisted':('Panel: not listed','grey'), 'pending':('Panel: pending','gold')}
 STAMP_OVR = {'026': 'YELLOW, NOT RED'}   # panel: foul + yellow missed, below red (R14)
 BADGE_OVR = {'026': 'Panel: yellow, not red'}
-LINKED = {'007':'022','022':'007','014':'015','015':'014','016':'017','017':'016','018a':'018b','018b':'018a','024':'025','025':'024'}
+LINKED = {'007':'022','022':'007','014':'015','015':'014','016':'017','017':'016','018a':'018b','018b':'018a','024':'025','025':'024','013':'033','033':'013'}
 
 # Verdicts: AL's sign-off doc (draft until signed off). Only the cases used in the stills are filled here; build pulls the rest from the doc export.
 VERDICT = json.loads((ROOT/'data/verdicts.json').read_text()) if (ROOT/'data/verdicts.json').exists() else {}
@@ -85,10 +88,16 @@ PLAIN = {
  '027':"Waiting on the panel (Key Match Incidents, Round 15).",
  '029':"Waiting on the panel (Key Match Incidents, Round 15).",
  '030':"Waiting on the panel (Key Match Incidents, Round 15).",
+ '031':"4 of 5 said it was a penalty. 3 of 5 said VAR was right not to step in.",
+ '032':"3 of 5 said the goal should have been ruled out for handball. All 5 said VAR was right not to step in.",
+ '033':"3 of 5 said it was a penalty. 3 of 5 said VAR was right not to step in.",
  '028':"All 5 said it was a penalty. All 5 said VAR should have stepped in. All 5 also said Yoro should have had a second yellow.",
 }
 # Logged without a Short (missed in our sweep): still image + where the full breakdown will be (AL, 17 Dec)
-NOVIDEO = {'030': {'img': '/assets/img/case-030.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
+NOVIDEO = {'031': {'img': '/assets/img/case-031.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
+           '032': {'img': '/assets/img/case-032.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
+           '033': {'img': '/assets/img/case-033.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
+           '030': {'img': '/assets/img/case-030.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '029': {'img': '/assets/img/case-029.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '028': {'img': '/assets/img/case-028.jpg', 'note': 'No video for this one. We missed it in our GW12 sweep. The full breakdown is in the Halfway Review.'}}
 OFFICIAL = {
@@ -117,7 +126,7 @@ for c in cases:  # Early Call (A, 17 Dec): on until The Record (short) or a revi
     c['called'] = nv.get('called', '')
 
 status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='17 Dec 2026',
-              new=['027', '028', '029', '030'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
+              new=['027', '028', '029', '030', '031', '032', '033'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))

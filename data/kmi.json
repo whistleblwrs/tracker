@@ -3870,7 +3870,8 @@
     3,
     2
    ],
-   "case": null,
+   "case": "031",
+   "case_outcome": "excused",
    "panel_var_error": false
   },
   {
@@ -7709,7 +7710,8 @@
     3,
     2
    ],
-   "case": null,
+   "case": "033",
+   "case_outcome": "excused",
    "panel_var_error": false
   },
   {
@@ -8578,7 +8580,8 @@
     5,
     0
    ],
-   "case": null,
+   "case": "032",
+   "case_outcome": "excused",
    "panel_var_error": false
   },
   {
