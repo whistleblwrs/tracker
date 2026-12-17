@@ -86,7 +86,7 @@ PLAIN = {
  '028':"All 5 said it was a penalty. All 5 said VAR should have stepped in. All 5 also said Yoro should have had a second yellow.",
 }
 # Logged without a Short (missed in our sweep): still image + where the full breakdown will be (AL, 17 Dec)
-NOVIDEO = {'029': {'kind': 'early', 'img': '/assets/img/case-029.jpg', 'note': 'Our early call. The full breakdown comes in The Record.'},
+NOVIDEO = {'029': {'img': '/assets/img/case-029.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '028': {'img': '/assets/img/case-028.jpg', 'note': 'No video for this one. We missed it in our GW12 sweep. The full breakdown is in the Halfway Review.'}}
 OFFICIAL = {
  '026': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · speaking on Case 009",'quote':'…or there\'d been a closing of the scissor, I think we\'d probably come out with a different outcome.'}],

@@ -1234,14 +1234,13 @@
    "pundit": [],
    "new": true,
    "novideo": {
-    "kind": "early",
     "img": "/assets/img/case-029.jpg",
-    "note": "Our early call. The full breakdown comes in The Record."
+    "note": "Logged from GW15. The full breakdown comes in The Record."
    },
    "short_url": null,
    "review_url": null,
    "review_ts": null,
-   "early": true,
+   "early": false,
    "called": ""
   }
  ]
