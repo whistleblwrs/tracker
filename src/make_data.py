@@ -5,7 +5,7 @@ links = json.loads((ROOT/'data/links.json').read_text())
 
 CODE = {'Brighton':'BHA','Aston Villa':'AVL','Arsenal':'ARS','Ipswich':'IPS','Liverpool':'LIV','Sunderland':'SUN',
         'Man United':'MUN','Man City':'MCI','Everton':'EVE','Chelsea':'CHE','Newcastle':'NEW','Leeds':'LEE',
-        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY','Fulham':'FUL'}
+        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY','Fulham':'FUL','Brentford':'BRE'}
 
 # id, gw, date, home, hs, as_, away, min, on_day, short, ref, var, avar, helped, hurt, rc, panel_text, outcome, trend
 R = [
@@ -37,6 +37,7 @@ R = [
  ('025',14,'Sat 5 Dec','Chelsea',3,0,'Liverpool',"23'",'No pen','Handball missed','Simon Hooper','Craig Pawson','','Liverpool','Chelsea',0,'No offence 4:1 (ref + VAR backed 4:1)','nooffence','handball'),
  ('026',14,'Sun 6 Dec','Everton',2,2,'Fulham',"45'",'Play on (no foul)','Red missed','Sam Barrott','Alex Chilowicz','','Everton','Fulham',0,'Not a red 5:0 · missed foul + yellow 5:0','other','red'),
  ('027',15,'Sat 12 Dec','Man City',3,3,'Chelsea',"84'",'Goal stood','Foul missed','Sam Barrott','Paul Tierney','','Man City','Chelsea',1,'Pending (R15)','pending','goal'),
+ ('028',12,'Sat 28 Nov','Man United',0,4,'Brentford',"61'",'Corner (no pen)','Foul missed','Rob Jones','Andrew Kitchen','','Man United','Brentford',0,'VAR error 0:5','agrees','pen'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -80,7 +81,10 @@ PLAIN = {
  '025':"4 of 5 said there's no conclusive evidence the ball hit his arm, so no penalty.",
  '026':"All 5 said it wasn't a red. All 5 also said the ref should've given a free kick and a yellow.",
  '027':"Waiting on the panel (Key Match Incidents, Round 15).",
+ '028':"All 5 said it was a penalty. All 5 said VAR should have stepped in. All 5 also said Yoro should have had a second yellow.",
 }
+# Logged without a Short (missed in our sweep): still image + where the full breakdown will be (AL, 17 Dec)
+NOVIDEO = {'028': {'img': '/assets/img/case-028.jpg', 'note': 'No video for this one. We missed it in our GW12 sweep. The full breakdown is in the Halfway Review.'}}
 OFFICIAL = {
  '026': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · speaking on Case 009",'quote':'…or there\'d been a closing of the scissor, I think we\'d probably come out with a different outcome.'}],
  '022': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up",'quote':'certainly not clearly wrong.'},
@@ -99,10 +103,10 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         on_day=od, short=short, ref=ref, var=var, avar=avar, helped=hp, hurt=ht, rc=bool(rc), panel=pt, outcome=oc,
         badge=BADGE_OVR.get(i, OUTCOME[oc][0]), stamp=STAMP_OVR.get(i), badge_c=OUTCOME[oc][1], trend=tr, trend_name=TRENDS[tr], linked=LINKED.get(i),
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
-        new=False, short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
+        new=False, novideo=NOVIDEO.get(i), short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
 
-status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='16 Dec 2026',
-              new=['027'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
+status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='17 Dec 2026',
+              new=['027', '028'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))

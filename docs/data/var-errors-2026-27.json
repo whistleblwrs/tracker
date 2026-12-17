@@ -1,6 +1,6 @@
 {
  "source": "WhistleBlwrs VAR Error Tracker (whistleblwrs.com)",
- "updated": "16 Dec 2026",
+ "updated": "17 Dec 2026",
  "logged_to_gw": 14,
  "var_errors": [
   {
@@ -562,6 +562,26 @@
    "pl_panel_outcome": "Panel: pending",
    "trend": "Goal or no goal?",
    "case_page": "https://whistleblwrs.com/case/027-man-city-chelsea-foul-missed/"
+  },
+  {
+   "case": "028",
+   "gameweek": 12,
+   "date": "Sat 28 Nov",
+   "home": "Man United",
+   "score": "0–4",
+   "away": "Brentford",
+   "minute": "61'",
+   "on_the_day": "Corner (no pen)",
+   "what_went_wrong": "Foul missed",
+   "referee": "Rob Jones",
+   "var": "Andrew Kitchen",
+   "helped": "Man United",
+   "hurt": "Brentford",
+   "could_have_changed_result": "No",
+   "pl_panel": "VAR error 0:5",
+   "pl_panel_outcome": "Panel: VAR error",
+   "trend": "Pen or no pen?",
+   "case_page": "https://whistleblwrs.com/case/028-man-united-brentford-foul-missed/"
   }
  ]
 }

@@ -67,7 +67,7 @@ def _just():
             f'{" + ".join(c["id"] for c in NEWC)} · {" · ".join(fx)} →</a>')
 JUST = _just()
 def top(on):
-    nav = [('Tracker', TR, 'tracker'), ('How we log', '/how-we-log/', 'method'), ('Corrections', '/how-we-log/#corrections', 'corr')]
+    nav = [('Tracker', TR, 'tracker'), ('KMI panel', '/kmi-panel/', 'kmi'), ('How we log', '/how-we-log/', 'method'), ('Corrections', '/how-we-log/#corrections', 'corr')]
     links = ''.join(f'<a href="{h}"{" class=on" if k == on else ""}>{t}</a>' for t, h, k in nav)
     return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · REVIEWING GW{ST['reviewing']}</b></span>
 <span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span>{JUST}</div></div>
@@ -162,13 +162,18 @@ for k, c in enumerate(C):
     if c['linked']: lk += f'<a class="lk gold" href="{URL[c["linked"]]}">Linked: case {c["linked"]} →</a>'
     lk += f'<a class="lk" href="{TR}?trend={c["trend"]}">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
-    if c['short_url']: pid, pst = ytid(c['short_url']), 0
-    else: pid, pst = LONG['id'], int(c['review_url'].split('t=')[1])
-    side = f'''<div class="vid lite" id="player" data-yt="{pid}" data-start="{pst}" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
+    if vid:
+        if c['short_url']: pid, pst = ytid(c['short_url']), 0
+        else: pid, pst = LONG['id'], int(c['review_url'].split('t=')[1])
+        side = f'''<div class="vid lite" id="player" data-yt="{pid}" data-start="{pst}" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
 <span class="cap">Watch case {c['id']}</span></div>'''
+    else:  # logged without a video (AL, 17 Dec): still + where the breakdown will be
+        nv = c.get('novideo') or {}
+        side = f'''<figure class="still"><img src="{nv.get('img', f"/assets/og/case-{c['id']}.jpg")}" alt="Case {c['id']}: {E(c['home'])} v {E(c['away'])}, {c['minute']}" loading="lazy">
+<figcaption><span class="nvtag">LOGGED · NO VIDEO</span>{E(nv.get('note', ''))}</figcaption></figure>'''
     if c['official']: side += f'<div class="box off"><div class="bl">THE OFFICIAL LINE</div>{quotes(c["official"])}</div>'
     if c['pundit']: side += f'<div class="box pun"><div class="bl">WHAT THEY SAID</div>{quotes(c["pundit"])}</div>'
-    argue = c['short_url'] or c['review_url']
+    argue = c['short_url'] or c['review_url'] or YT
     side += f'''<section class="vote" data-case="{c['id']}"><div class="bl">YOUR VERDICT</div>
 <h3>Was this a VAR error?</h3>
 <div class="vbtns"><button type="button" class="vb yes" data-v="yes">VAR error</button><button type="button" class="vb no" data-v="no">Not an error</button></div>
@@ -225,6 +230,7 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 <li><b>1 · The law.</b> IFAB Laws of the Game 2026/27.</li>
 <li><b>2 · The panel.</b> The Premier League's Key Match Incidents panel. We show their vote on every case.</li>
 <li><b>3 · The footage.</b> Every case links to the clip, so you can see it for yourself.</li></ul>
+<h2 id="no-video">Logged, no video</h2><p>Now and then we miss one in our weekly sweep and only catch it later. When that happens it still goes in the log, with the same checks, but without its own video. It's marked <b>LOGGED · NO VIDEO</b> and gets its full breakdown in our next review.</p>
 <h2>Who's on the panel</h2><p>Five people vote on every incident.</p>
 <div class="panel5"><span class="pl">PREMIER LEAGUE</span><span class="pr">PRO REF</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span><span class="in">INDEPENDENT</span></div>
 <p>Votes read correct : incorrect. 0:5 means all five called it wrong.</p>
@@ -237,7 +243,8 @@ m += top('method') + f'''<main class="wrap"><div class="prose"><div class="kick"
 <button class="lk copy" type="button" data-copy="embedcode">Copy the code</button> <a class="lk" href="/embed/justice-league/" target="_blank" rel="noopener">Preview</a>
 <h2 id="corrections">Corrections</h2><p>Every change goes here with the date.</p>
 <form class="say" id="say" novalidate>''' + sayform() + f'''</form>
-<ul class="src"><li><b>8 Dec</b> Case 022: panel vote added (backed the ref 5:0, VAR 5:0, Round 11).</li>
+<ul class="src"><li><b>17 Dec</b> Case 028 added (Man United v Brentford, GW12, Yoro on Schade). We missed it in our GW12 sweep. The panel called it a VAR error 5:0 on 9 Dec.</li>
+<li><b>8 Dec</b> Case 022: panel vote added (backed the ref 5:0, VAR 5:0, Round 11).</li>
 <li><b>3 Dec</b> Case 016: marked as could have changed a result (penalty decision, Ipswich drew).</li>
 <li><b>24 Nov</b> Case 022: red card rescinded by the FA.</li>
 <li><b>21 Nov</b> Cases 005 and 007: minutes corrected from match reports.</li></ul>
@@ -249,6 +256,7 @@ print('built', len(C), 'case pages; leader', LEADER)
 # ---------- club pages, VAR pages, gameweek pages, data download, embed (AL 9 Dec)
 MORE_URLS = []
 exec(open(ROOT/'src/pages_more.py').read())
+exec(open(ROOT/'src/pages_kmi.py').read())
 
 # ---------- sitemap, robots, 404, domain
 urls = [TR + t[1] for t in TABS] + ['/how-we-log/'] + [c['url'] for c in C] + MORE_URLS
