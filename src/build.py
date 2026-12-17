@@ -79,7 +79,7 @@ JUST = _just()
 def top(on):
     nav = [('Tracker', TR, 'tracker'), ('KMI panel', '/kmi-panel/', 'kmi'), ('How we log', '/how-we-log/', 'method'), ('Corrections', '/how-we-log/#corrections', 'corr')]
     links = ''.join(f'<a href="{h}"{" class=on" if k == on else ""}>{t}</a>' for t, h, k in nav)
-    return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · REVIEWING GW{ST['reviewing']}</b></span>
+    return f'''<div class="live"><div class="wrap"><span><span class="dot"></span><b>LIVE · {('REVIEWING GW'+str(ST['reviewing'])) if ST.get('reviewing') else 'ALL CAUGHT UP'}</b></span>
 <span class="m">LOGGED TO GW{ST['logged_to']}</span><span class="m">GW{ST['next_gw']} KICKS OFF IN <b id="cd" data-t="{ST['next_kickoff']}">&nbsp;</b></span><span class="m">PANEL WATCH: {E(ST['panel_watch']).upper()}</span>{JUST}</div></div>
 <div class="wrap"><div class="top"><a href="/var-error-tracker/"><img src="/assets/img/logo_white.png" alt="WhistleBlwrs"></a><nav class="nav">{links}</nav>
 <details class="menu"><summary aria-label="Menu">&#9776;</summary><nav>{links}<a href="{BMC}" target="_blank" rel="noopener">Buy me a coffee</a></nav></details></div></div>'''
@@ -219,7 +219,7 @@ for k, c in enumerate(C):
 
 def sayform():
     clubs=sorted(D['clubs']); o=lambda xs:''.join(f'<option>{E(x)}</option>' for x in xs)
-    gws=''.join(f'<option value="{g}">GW{g}</option>' for g in range(ST['reviewing'],0,-1))
+    gws=''.join(f'<option value="{g}">GW{g}</option>' for g in range(ST.get('reviewing') or ST['logged_to'],0,-1))
     cases=''.join(f'<option value="{c["id"]}">{c["id"]} · {E(c["home"])} v {E(c["away"])} · {E(c["short"])}</option>' for c in C)
     what=o(['Penalty','Handball','Offside','Red card','Goal','Other'])
     return f'''<div class="bl">HAVE YOUR SAY</div><p>Think we got one wrong, or missed one? Tell us. Every message is read before anything changes on the site. Messages come to WhistleBlwrs by email and are never published.</p>

@@ -125,7 +125,7 @@ for c in cases:  # Early Call (A, 17 Dec): on until The Record (short) or a revi
     c['early'] = nv.get('kind') == 'early' and not c['short_url'] and not c['review_url']
     c['called'] = nv.get('called', '')
 
-status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='17 Dec 2026',
+status = dict(logged_to=15, reviewing=None, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027, 029 + 030 in R15', updated='17 Dec 2026',
               new=['027', '028', '029', '030', '031', '032', '033'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])

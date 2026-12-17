@@ -1,9 +1,9 @@
 {
  "status": {
-  "logged_to": 14,
-  "reviewing": 15,
+  "logged_to": 15,
+  "reviewing": null,
   "under_review": null,
-  "panel_watch": "R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15",
+  "panel_watch": "R14 in · 024 confirmed · 025 + 026 panel disagrees · 027, 029 + 030 in R15",
   "updated": "17 Dec 2026",
   "new": [
    "027",
