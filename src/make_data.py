@@ -5,7 +5,7 @@ links = json.loads((ROOT/'data/links.json').read_text())
 
 CODE = {'Brighton':'BHA','Aston Villa':'AVL','Arsenal':'ARS','Ipswich':'IPS','Liverpool':'LIV','Sunderland':'SUN',
         'Man United':'MUN','Man City':'MCI','Everton':'EVE','Chelsea':'CHE','Newcastle':'NEW','Leeds':'LEE',
-        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY','Fulham':'FUL','Brentford':'BRE'}
+        'Tottenham':'TOT','Coventry':'COV','Hull':'HUL','Crystal Palace':'CRY','Fulham':'FUL','Brentford':'BRE','Nottingham Forest':'NFO'}
 
 # id, gw, date, home, hs, as_, away, min, on_day, short, ref, var, avar, helped, hurt, rc, panel_text, outcome, trend
 R = [
@@ -39,6 +39,7 @@ R = [
  ('027',15,'Sat 12 Dec','Man City',3,3,'Chelsea',"84'",'Goal stood','Foul missed','Sam Barrott','Paul Tierney','','Man City','Chelsea',1,'Pending (R15)','pending','goal'),
  ('028',12,'Sat 28 Nov','Man United',0,4,'Brentford',"61'",'Corner (no pen)','Foul missed','Rob Jones','Andrew Kitchen','','Man United','Brentford',0,'VAR error 0:5','agrees','pen'),
  ('029',15,'Sat 12 Dec','Liverpool',0,0,'Leeds',"39'",'No pen','Foul missed','Stuart Attwell','Paul Howard','','Leeds','Liverpool',1,'Pending (R15)','pending','pen'),
+ ('030',15,'Sun 13 Dec','Sunderland',2,2,'Nottingham Forest',"52'",'Goal stood','Offside missed','Rob Jones','Tony Harrington','','Nottingham Forest','Sunderland',1,'Pending (R15)','pending','goal'),
 ]
 
 CLUBS = ['Arsenal','Aston Villa','Bournemouth','Brentford','Brighton','Chelsea','Coventry','Crystal Palace','Everton','Fulham','Hull','Ipswich','Leeds','Liverpool','Man City','Man United','Newcastle','Nottingham Forest','Sunderland','Tottenham']
@@ -83,10 +84,12 @@ PLAIN = {
  '026':"All 5 said it wasn't a red. All 5 also said the ref should've given a free kick and a yellow.",
  '027':"Waiting on the panel (Key Match Incidents, Round 15).",
  '029':"Waiting on the panel (Key Match Incidents, Round 15).",
+ '030':"Waiting on the panel (Key Match Incidents, Round 15).",
  '028':"All 5 said it was a penalty. All 5 said VAR should have stepped in. All 5 also said Yoro should have had a second yellow.",
 }
 # Logged without a Short (missed in our sweep): still image + where the full breakdown will be (AL, 17 Dec)
-NOVIDEO = {'029': {'img': '/assets/img/case-029.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
+NOVIDEO = {'030': {'img': '/assets/img/case-030.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
+           '029': {'img': '/assets/img/case-029.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '028': {'img': '/assets/img/case-028.jpg', 'note': 'No video for this one. We missed it in our GW12 sweep. The full breakdown is in the Halfway Review.'}}
 OFFICIAL = {
  '026': [{'who':'Howard Webb','role':"Pro Ref chief · Mic'd Up · speaking on Case 009",'quote':'…or there\'d been a closing of the scissor, I think we\'d probably come out with a different outcome.'}],
@@ -114,7 +117,7 @@ for c in cases:  # Early Call (A, 17 Dec): on until The Record (short) or a revi
     c['called'] = nv.get('called', '')
 
 status = dict(logged_to=14, reviewing=15, under_review=None, panel_watch='R14 in · 024 confirmed · 025 + 026 panel disagrees · 027 in R15', updated='17 Dec 2026',
-              new=['027', '028', '029'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
+              new=['027', '028', '029', '030'], new_since=14,  # NEW batch: replace (don't append) when the next GW's cases go in
               next_gw=16, next_kickoff='2026-12-19T15:00:00Z')
 for c in cases: c['new'] = c['id'] in status.get('new', [])
 (ROOT/'data/cases.json').write_text(json.dumps(dict(status=status, trends=TRENDS, clubs=CLUBS, cases=cases), ensure_ascii=False, indent=1))

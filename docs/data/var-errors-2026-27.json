@@ -602,6 +602,26 @@
    "pl_panel_outcome": "Panel: pending",
    "trend": "Pen or no pen?",
    "case_page": "https://whistleblwrs.com/case/029-liverpool-leeds-foul-missed/"
+  },
+  {
+   "case": "030",
+   "gameweek": 15,
+   "date": "Sun 13 Dec",
+   "home": "Sunderland",
+   "score": "2–2",
+   "away": "Nottingham Forest",
+   "minute": "52'",
+   "on_the_day": "Goal stood",
+   "what_went_wrong": "Offside missed",
+   "referee": "Rob Jones",
+   "var": "Tony Harrington",
+   "helped": "Nottingham Forest",
+   "hurt": "Sunderland",
+   "could_have_changed_result": "Yes",
+   "pl_panel": "Pending (R15)",
+   "pl_panel_outcome": "Panel: pending",
+   "trend": "Goal or no goal?",
+   "case_page": "https://whistleblwrs.com/case/030-sunderland-nottingham-forest-offside-missed/"
   }
  ]
 }
