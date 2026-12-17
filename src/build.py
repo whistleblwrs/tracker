@@ -85,7 +85,11 @@ def ytid(u):
     return u.split('/shorts/')[-1] if '/shorts/' in u else u.split('youtu.be/')[-1].split('?')[0]
 def foot():
     soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOC)
-    return f'''<section class="long"><div class="wrap"><div class="lite" data-yt="{LONG['id']}" style="background-image:url({LONG['thumb']})"><span class="play">▶</span><span class="rt">{LONG['runtime']}</span></div>
+    return f'''<section class="inbox"><div class="wrap"><div class="ibx"><div><div class="kick">FREE · EVERY WEEK · BY EMAIL</div><h2 class="h2">Every VAR error. <span>In your inbox.</span></h2>
+<p class="sub2">The week's VAR errors, the Justice League, and what the panel said in plain English. One email a week, no spam.</p></div>
+<div class="ibf"><iframe src="https://whistleblwrs.substack.com/embed" title="Subscribe to WhistleBlwrs | PL VAR Errors" width="100%" height="300" style="border:0;border-radius:12px;background:#fff" frameborder="0" scrolling="no" loading="lazy"></iframe></div>
+<p class="ibn">Sent from <a href="https://whistleblwrs.substack.com" target="_blank" rel="noopener">whistleblwrs.substack.com</a>. Free. Unsubscribe any time.</p></div></div></section>
+<section class="long"><div class="wrap"><div class="lite" data-yt="{LONG['id']}" style="background-image:url({LONG['thumb']})"><span class="play">▶</span><span class="rt">{LONG['runtime']}</span></div>
 <div class="ltxt"><div class="kick">{LONG['kicker']}</div><h2 class="h2">{E(LONG['title'])}</h2><p class="sub2">Every case on this board, in one video. Press play to watch it here.</p>
 <a class="lk" href="https://youtu.be/{LONG['id']}" target="_blank" rel="noopener">Open on YouTube</a></div></div></section>
 <footer><div class="wrap"><div>Independent analysis. Not affiliated with the Premier League or Pro Ref.<br>

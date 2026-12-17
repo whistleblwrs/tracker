@@ -343,3 +343,9 @@ button.cchip{cursor:pointer;font-family:inherit}
 .nvtag{display:block;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;color:#e8b33a;font-size:15px;margin-bottom:4px}
 .lk.kmi{border-color:#3b6fd8;color:#9fbcff}
 .kc:target{outline:2px solid #e8b33a;outline-offset:3px;scroll-margin-top:90px}
+
+/* inbox signup */
+.inbox{margin-top:40px}.ibx{border:2px solid var(--gold);border-radius:14px;padding:24px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px 28px;align-items:center;background:linear-gradient(135deg,rgba(200,16,46,.10),transparent 60%)}
+.ibx .h2 span{color:var(--blood,#c8102e)}.ibf{display:flex;gap:10px;flex-wrap:wrap}.ibf input{flex:1;min-width:200px;padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:#0e0d0c;color:inherit;font:inherit}
+.ibn{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px}.ibn a{color:inherit}
+@media(max-width:760px){.ibx{grid-template-columns:1fr}}
