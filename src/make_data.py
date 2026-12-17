@@ -94,9 +94,9 @@ PLAIN = {
  '028':"All 5 said it was a penalty. All 5 said VAR should have stepped in. All 5 also said Yoro should have had a second yellow.",
 }
 # Logged without a Short (missed in our sweep): still image + where the full breakdown will be (AL, 17 Dec)
-NOVIDEO = {'031': {'img': '/assets/img/case-031.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
-           '032': {'img': '/assets/img/case-032.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
-           '033': {'img': '/assets/img/case-033.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown comes in a catch-up video.'},
+NOVIDEO = {'031': {'img': '/assets/img/case-031.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown is in the Halfway Review.'},
+           '032': {'img': '/assets/img/case-032.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown is in the Halfway Review.'},
+           '033': {'img': '/assets/img/case-033.jpg', 'note': 'Logged after the panel ruling. The panel says the ref got it wrong but excuses VAR. I don\'t. The full breakdown is in the Halfway Review.'},
            '030': {'img': '/assets/img/case-030.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '029': {'img': '/assets/img/case-029.jpg', 'note': 'Logged from GW15. The full breakdown comes in The Record.'},
            '028': {'img': '/assets/img/case-028.jpg', 'note': 'No video for this one. We missed it in our GW12 sweep. The full breakdown is in the Halfway Review.'}}
