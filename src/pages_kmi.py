@@ -34,7 +34,7 @@ def tag(x):
         if c['id'] == '026': t = 'Panel: yellow, not red. We say red'
         return f'<a class="ktag {cl}" href="{c["url"]}">IN OUR LOG · CASE {c["id"]} · {E(t)} →</a>', 'ours'
     for (rd, h, d), (cl, t) in NOTES.items():
-        if x['round'] == rd and x['home'] == h and d in x['desc']: return f'<span class="ktag {cl}">{E(t)}</span>', 'gap' if x['var_ok'] is False else 'note'
+        if x['round'] == rd and x['home'] == h and d in x['desc']: return f'<a class="ktag {cl}" href="/panel-says-yes/#{x["k"]}">{E(t)} →</a>', 'gap' if x['var_ok'] is False else 'note'
     if x['var_ok'] is False: return '<span class="ktag red">PANEL SAYS VAR ERROR · NOT IN OUR LOG</span>', 'gap'
     if not x['on_ok'] and x['overturn'] == 'N' and x['var_ok']: return '<span class="ktag gold">REF WRONG, VAR EXCUSED · NOT IN OUR LOG</span>', 'exc'
     return '', ''
@@ -75,7 +75,7 @@ body = f'''<div class="crumb"><a href="{TR}">← The tracker</a></div>
 <p><b>On-field call</b>: did the panel think the referee got it right? <b>VAR</b>: did VAR step in, and was that right? The number in brackets is how many of the panel's five back that call.</p>
 <p><b>Excused</b> means the panel said the referee was wrong but VAR was right not to step in ("not a clear and obvious error"). We log those as VAR errors when the footage shows a clear and obvious error.</p>
 <p>The panel is 5 people: 1 Premier League, 1 Pro Ref, 3 independent (ex-players/managers). Source: Premier League Key Match Incidents panel, published each round. We show the facts and the votes; for the panel's own wording, open their PDF. Independent analysis, not affiliated with the Premier League or Pro Ref.</p>
-<p><a class="lk" href="/how-we-log/">How we log VAR errors →</a> <a class="lk" href="{TR}wrong-then-excused/">Wrong. Then excused. →</a></p></section>
+<p><a class="lk" href="/how-we-log/">How we log VAR errors →</a> <a class="lk" href="{TR}wrong-then-excused/">Wrong. Then excused. →</a> <a class="lk" href="/panel-says-yes/">The panel says yes. I say no. →</a></p></section>
 <script>(function(){{var r='all',c='',f=new Set();var cards=[].slice.call(document.querySelectorAll('.kc')),secs=[].slice.call(document.querySelectorAll('.kr'));
 function go(){{var n=0;cards.forEach(function(k){{var ok=(r==='all'||k.dataset.r===r)&&(!c||(' '+k.dataset.c+' ').indexOf(' '+c+' ')>-1);f.forEach(function(x){{if((' '+k.dataset.f+' ').indexOf(' '+x+' ')<0)ok=false}});k.hidden=!ok;if(ok)n++}});
 secs.forEach(function(s){{s.hidden=!s.querySelector('.kc:not([hidden])')}});document.getElementById('kcount').textContent=n+' ruling'+(n===1?'':'s')+' shown'}}
@@ -85,3 +85,21 @@ document.getElementById('kclub').onchange=function(e){{c=e.target.value;go()}};g
 page("KMI Panel vs Our Log 2026/27 · Every Key Match Incidents Ruling, Round by Round | WhistleBlwrs",
      f"Every Premier League KMI panel ruling of 2026/27 in plain English, by round and club, with the votes, and how each compares with our VAR error log ({pv} VAR errors by the panel's count, {len(C)} in ours).",
      KMI_PATH, '/assets/og/home.jpg', body, on='kmi')
+
+# ---------- /panel-says-yes/ : panel called a VAR error, we looked and didn't log it (master log §6)
+NL = json.load(open(ROOT/'data/not_logged.json'))
+def nlcard(n):
+    vid = f'<p><a class="lk r" href="{E(n["video"])}" target="_blank" rel="noopener">Watch why →</a></p>' if n.get('video') else ''
+    return (f'<section class="file" id="{n["k"]}" style="margin-top:22px"><div class="tag">GW{n["gw"]} · {E(n["date"]).upper()} · {n["minute"]}</div>'
+            f'<h2 style="margin:6px 0 4px">{E(n["home"])} {E(n["score"])} {E(n["away"])}</h2><p><b>{E(n["incident"])}</b></p>'
+            f'<p><b>The panel says:</b> {E(n["panel"])}</p><p><b>I say:</b> {E(n["why"])}</p>{vid}'
+            f'<p><a class="lk kmi" href="{KMI_PATH}#{n["k"]}">See the panel\'s ruling · R{n["k"].split("-")[0][1:]} →</a></p></section>')
+nl_body = f'''<div class="crumb"><a href="{KMI_PATH}">← KMI panel vs our log</a></div>
+<section class="clubhead"><div><div class="kick">PREMIER LEAGUE KEY MATCH INCIDENTS PANEL · 2026/27</div><h1 class="cname">THE PANEL SAYS YES. I SAY NO.</h1>
+<p class="lede" style="margin-top:18px">The other side of <a href="{TR}wrong-then-excused/">Wrong. Then excused.</a> These are the calls where the Premier League's own panel said VAR got it wrong, and I looked and didn't log it. Same standard both ways: if it's not a clear and obvious error, it doesn't go in.</p></div>
+<div class="cnet"><b>{len(NL)}</b><span>PANEL VAR ERRORS I DIDN'T LOG</span></div></section>
+{''.join(nlcard(n) for n in NL)}
+<p style="margin-top:22px"><a class="lk" href="/how-we-log/">How we log VAR errors →</a> <a class="lk" href="{TR}wrong-then-excused/">Wrong. Then excused. →</a></p>'''
+page("The Panel Says Yes. I Say No. · KMI Panel VAR Errors Not Logged 2026/27 | WhistleBlwrs",
+     "The Premier League KMI panel's VAR errors of 2026/27 that we looked at and didn't log, and why. The same standard both ways.",
+     '/panel-says-yes/', '/assets/og/home.jpg', nl_body, on='kmi')
