@@ -172,14 +172,14 @@ for k, c in enumerate(C):
     clubl = lambda n: f'<a class="ul club" href="{CLUBURL(n)}">{E(n)}</a>'
     lk = ''
     if c['short_url']: lk += f'<button class="lk r jump" type="button" data-yt="{ytid(c["short_url"])}" data-start="0">▶ Watch the case</button>'
-    if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{LONG["id"]}" data-start="{c["review_url"].split("t=")[1]}">▶ In the 10-Week Review · {c["review_ts"]}</button>'
+    if c['review_url']: lk += f'<button class="lk jump" type="button" data-yt="{ytid(c["review_url"])}" data-start="{c["review_url"].split("t=")[1]}">▶ In the {E(c.get("review_name") or "10-Week Review")} · {c["review_ts"]}</button>'
     if c['linked']: lk += f'<a class="lk gold" href="{URL[c["linked"]]}">Linked: case {c["linked"]} →</a>'
     if c['id'] in KMICARD: lk += f'<a class="lk kmi" href="/kmi-panel/#{KMICARD[c["id"]]["k"]}">See the panel\'s ruling · R{KMICARD[c["id"]]["round"]} →</a>'
     lk += f'<a class="lk" href="{TR}?trend={c["trend"]}">{E(c["trend_name"])}</a>'
     vid = c['short_url'] or c['review_url']
     if vid:
         if c['short_url']: pid, pst = ytid(c['short_url']), 0
-        else: pid, pst = LONG['id'], int(c['review_url'].split('t=')[1])
+        else: pid, pst = ytid(c['review_url']), int(c['review_url'].split('t=')[1])
         side = f'''<div class="vid lite" id="player" data-yt="{pid}" data-start="{pst}" style="background-image:url({ytthumb(vid)}),url(/assets/og/case-{c['id']}.jpg)"><span class="play">▶</span>
 <span class="cap">Watch case {c['id']}</span></div>'''
     else:  # logged without a video (AL, 17 Dec): still + where the breakdown will be

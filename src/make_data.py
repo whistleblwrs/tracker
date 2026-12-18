@@ -118,7 +118,7 @@ for (i,gw,date,h,hs,as_,a,mn,od,short,ref,var,avar,hp,ht,rc,pt,oc,tr) in R:
         on_day=od, short=short, ref=ref, var=var, avar=avar, helped=hp, hurt=ht, rc=bool(rc), panel=pt, outcome=oc,
         badge=BADGE_OVR.get(i, OUTCOME[oc][0]), stamp=STAMP_OVR.get(i), badge_c=OUTCOME[oc][1], trend=tr, trend_name=TRENDS[tr], linked=LINKED.get(i),
         verdict=VERDICT.get(i,''), plain=PLAIN[i], official=OFFICIAL.get(i,[]), pundit=PUNDIT.get(i,[]),
-        new=False, novideo=NOVIDEO.get(i), short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts')))
+        new=False, novideo=NOVIDEO.get(i), short_url=L.get('short'), review_url=L.get('review'), review_ts=L.get('review_ts'), review_name=L.get('review_name', '10-Week Review')))
 
 for c in cases:  # Early Call (A, 17 Dec): on until The Record (short) or a review link is added
     nv = c['novideo'] or {}

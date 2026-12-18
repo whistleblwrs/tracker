@@ -120,15 +120,48 @@
   "review_ts": "18:34"
  },
  "024": {
-  "short": "https://youtube.com/shorts/WYiTbuQEMp4"
+  "short": "https://youtube.com/shorts/WYiTbuQEMp4",
+  "review": "https://youtu.be/AygfnZsZKLw?t=30",
+  "review_ts": "0:30",
+  "review_name": "Weekly Whistle #1"
  },
  "025": {
-  "short": "https://youtube.com/shorts/WYiTbuQEMp4"
+  "short": "https://youtube.com/shorts/WYiTbuQEMp4",
+  "review": "https://youtu.be/AygfnZsZKLw?t=85",
+  "review_ts": "1:25",
+  "review_name": "Weekly Whistle #1"
  },
  "026": {
-  "short": "https://youtube.com/shorts/MAVhmNmypZk"
+  "short": "https://youtube.com/shorts/MAVhmNmypZk",
+  "review": "https://youtu.be/AygfnZsZKLw?t=221",
+  "review_ts": "3:41",
+  "review_name": "Weekly Whistle #1"
  },
  "027": {
   "short": "https://youtube.com/shorts/42umPOPhMUo"
+ },
+ "028": {
+  "short": null,
+  "review": "https://youtu.be/AygfnZsZKLw?t=384",
+  "review_ts": "6:24",
+  "review_name": "Weekly Whistle #1"
+ },
+ "031": {
+  "short": null,
+  "review": "https://youtu.be/AygfnZsZKLw?t=384",
+  "review_ts": "6:24",
+  "review_name": "Weekly Whistle #1"
+ },
+ "032": {
+  "short": null,
+  "review": "https://youtu.be/AygfnZsZKLw?t=384",
+  "review_ts": "6:24",
+  "review_name": "Weekly Whistle #1"
+ },
+ "033": {
+  "short": null,
+  "review": "https://youtu.be/AygfnZsZKLw?t=384",
+  "review_ts": "6:24",
+  "review_name": "Weekly Whistle #1"
  }
 }
