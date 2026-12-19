@@ -1,4 +1,4 @@
-# Source: WhistleBlwrs VAR Error Tracker (whistleblwrs.com). Updated 17 Dec 2026
+# Source: WhistleBlwrs VAR Error Tracker (whistleblwrs.com). Updated 19 Dec 2026
 case,gameweek,date,home,score,away,minute,on_the_day,what_went_wrong,referee,var,helped,hurt,could_have_changed_result,pl_panel,pl_panel_outcome,trend,case_page
 001,1,Sun 23 Aug,Brighton,4–0,Aston Villa,79',No pen,No ball played,Peter Bankes,Matt Donohue,Aston Villa,Brighton,No,Ref wrong 1:4 · VAR backed 3:2,Ref wrong · VAR excused,Pen or no pen?,https://whistleblwrs.com/case/001-brighton-aston-villa-no-ball-played/
 002,2,Mon 31 Aug,Aston Villa,0–1,Arsenal,90+8',No pen,Standing leg hit,Jarred Gillett,James Bell,Aston Villa,Arsenal,No,VAR error 0:5,Panel: VAR error,Pen or no pen?,https://whistleblwrs.com/case/002-aston-villa-arsenal-standing-leg-hit/
@@ -34,3 +34,4 @@ case,gameweek,date,home,score,away,minute,on_the_day,what_went_wrong,referee,var
 031,2,Sun 30 Aug,Leeds,1–1,Brentford,66',No pen,Foul missed,Tony Harrington,Neil Davies,Leeds,Brentford,Yes,Ref wrong 4:1 · VAR backed 3:2,Ref wrong · VAR excused,Pen or no pen?,https://whistleblwrs.com/case/031-leeds-brentford-foul-missed/
 032,6,Sun 11 Oct,Crystal Palace,3–1,Nottingham Forest,45+3',Goal stood,Handball missed,Peter Bankes,Darren England,Crystal Palace,Nottingham Forest,No,Ref wrong 3:2 · VAR backed 5:0,Ref wrong · VAR excused,Handball or not?,https://whistleblwrs.com/case/032-crystal-palace-nottingham-forest-handball-missed/
 033,8,Sat 24 Oct,Chelsea,0–2,Tottenham,84',No pen,Hold missed,Chris Kavanagh,John Brooks,Chelsea,Tottenham,No,Ref wrong 3:2 · VAR backed 3:2,Ref wrong · VAR excused,Hold or no hold?,https://whistleblwrs.com/case/033-chelsea-tottenham-hold-missed/
+034,16,Sat 19 Dec,Brentford,1–4,Newcastle,47',Goal stood,Push missed,Thomas Bramall,Michael Salisbury,Newcastle,Brentford,No,Pending (R16),Panel: pending,Goal or no goal?,https://whistleblwrs.com/case/034-brentford-newcastle-push-missed/
